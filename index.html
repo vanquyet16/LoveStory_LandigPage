@@ -39,6 +39,8 @@
 
     <!-- 1. Mở đầu: hai màn hình của cùng một câu chuyện, đường nối kéo được -->
     <section class="hero" aria-labelledby="hero-title">
+      <!-- Nền mở đầu: các mảng màu trôi chậm + chấm mờ -->
+      <div class="hero-bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
       <div class="hero-copy">
         <h1 id="hero-title" class="hero-title">
           <span class="line" style="--i:0">App cho</span>
@@ -121,7 +123,7 @@
     </section>
 
     <!-- 2. Đếm ngày: thử ngay -->
-    <section class="count" id="tinh-nang" aria-labelledby="count-title">
+    <section class="count band" id="tinh-nang" aria-labelledby="count-title">
       <div class="count-copy reveal">
         <h2 id="count-title">Bên nhau bao lâu rồi?</h2>
         <p>Nhập ngày hai bạn bắt đầu yêu để xem thử. Trong app, con số này nằm ở màn Chúng mình và chạy tới từng giây.</p>
@@ -138,7 +140,7 @@
     </section>
 
     <!-- 3. Bản đồ: hai chấm tiến lại gần nhau -->
-    <section class="map-sec" aria-labelledby="map-title" data-map>
+    <section class="map-sec panel" aria-labelledby="map-title" data-map>
       <div class="map-copy reveal">
         <h2 id="map-title">Xem nhau đang ở đâu</h2>
         <p>Chỉ khi cả hai cùng bật chia sẻ. Bản đồ hiện khoảng cách, tốc độ và pin máy của nhau.</p>
@@ -183,7 +185,8 @@
     </section>
 
     <!-- 4. Nhớ em: chạm bên này, tim bay sang máy bên kia -->
-    <section class="miss" aria-labelledby="miss-title" data-miss>
+    <section class="miss band" aria-labelledby="miss-title" data-miss>
+      <div class="drift" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="miss-copy reveal">
         <h2 id="miss-title">Nhớ thì bấm Nhớ</h2>
         <p>Không biết nhắn gì thì bấm một cái. Máy bên kia nhận ngay một thông báo kèm trái tim.</p>
@@ -239,7 +242,7 @@
     </section>
 
     <!-- 6. Câu hỏi mỗi ngày + Quiz -->
-    <section class="qa" aria-labelledby="qa-title">
+    <section class="qa band" aria-labelledby="qa-title">
       <h2 id="qa-title" class="reveal">Mỗi ngày một câu hỏi</h2>
       <p class="qa-lead reveal">Trả lời xong mới xem được câu trả lời của người kia. Thử chọn một đáp án bên dưới.</p>
       <div class="qa-grid">
@@ -268,7 +271,7 @@
     </section>
 
     <!-- 7. Album chung -->
-    <section class="album" aria-labelledby="album-title" data-album>
+    <section class="album panel" aria-labelledby="album-title" data-album>
       <div class="album-copy reveal">
         <h2 id="album-title">Album chung</h2>
         <p>Cả hai cùng thêm ảnh và video, thả tim, thả cảm xúc. Thích ảnh nào thì tải về máy.</p>
@@ -283,7 +286,7 @@
     </section>
 
     <!-- 8. Bucket list -->
-    <section class="bucket" aria-labelledby="bucket-title" data-bucket>
+    <section class="bucket band" aria-labelledby="bucket-title" data-bucket>
       <div class="bucket-copy reveal">
         <h2 id="bucket-title">Những việc muốn làm cùng nhau</h2>
         <p>Ghi lại, gắn địa điểm trên bản đồ, làm xong thì đánh dấu. Bạn thêm gì, người kia thấy ngay.</p>
@@ -303,7 +306,7 @@
     </section>
 
     <!-- 9. Năm của chúng mình -->
-    <section class="wrapped" aria-labelledby="wrapped-title" data-wrapped>
+    <section class="wrapped panel" aria-labelledby="wrapped-title" data-wrapped>
       <div class="wrapped-copy reveal">
         <h2 id="wrapped-title">Cuối năm nhìn lại</h2>
         <p>Ảnh theo từng tháng, những lần đầu tiên, số lần nhớ nhau. Xem như story, slide cuối là thẻ để đăng lên.</p>
@@ -326,7 +329,7 @@
     </section>
 
     <!-- 10. Còn nữa -->
-    <section class="more" aria-labelledby="more-title">
+    <section class="more band" aria-labelledby="more-title">
       <h2 id="more-title" class="reveal">Còn mấy thứ nữa</h2>
       <ul class="more-list">
         <li class="reveal"><img src="assets/icons/calendar.svg" alt="" width="34" height="34"><b>Lịch chung</b><span>Kỷ niệm, sinh nhật, lịch hẹn. Gần tới ngày app nhắc.</span></li>
@@ -339,7 +342,7 @@
     </section>
 
     <!-- 11. Riêng tư -->
-    <section class="privacy" id="rieng-tu" aria-labelledby="privacy-title">
+    <section class="privacy panel" id="rieng-tu" aria-labelledby="privacy-title">
       <img class="privacy-gem reveal" src="assets/icons/lock.svg" alt="" width="64" height="64">
       <h2 id="privacy-title" class="reveal">Riêng hai bạn</h2>
       <div class="privacy-cols">
@@ -362,7 +365,8 @@
     </section>
 
     <!-- 13. Tải app -->
-    <section class="cta" id="tai-app" aria-labelledby="cta-title">
+    <section class="cta panel" id="tai-app" aria-labelledby="cta-title">
+      <div class="cta-bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i></div>
       <img class="cta-icon reveal" src="assets/img/icon-256.webp" alt="Biểu tượng Love Story" width="128" height="128">
       <h2 id="cta-title" class="reveal">Tải về, rồi rủ người yêu cùng cài</h2>
       <p class="reveal" data-store-note>Love Story sắp có trên App Store và Google Play.</p>

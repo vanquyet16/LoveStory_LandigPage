@@ -493,3 +493,143 @@ details[open] p { animation: open .4s var(--ease-out); }
 
 /* Đoạn dẫn dưới tiêu đề Câu hỏi mỗi ngày */
 .qa-lead { margin-top: 16px; max-width: 46ch; color: var(--muted); font-size: 19px; }
+
+/* =====================================================================
+   Nền giao diện: dải màu xen kẽ, khối tối bo góc, hoạ tiết, tim bay.
+   Chỉ animate transform/opacity để giữ mượt trên điện thoại.
+   ===================================================================== */
+:root { --gap: clamp(8px, 1.3vw, 18px); --panel-r: clamp(28px, 4vw, 56px); }
+
+/* Hạt nhiễu rất nhẹ phủ cả trang cho nền bớt phẳng */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 70; pointer-events: none; opacity: .05;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Mở đầu: mảng màu trôi ---------- */
+.hero { isolation: isolate; }
+.hero-bg, .cta-bg { position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; overflow: hidden; pointer-events: none; }
+.hero-bg { background: linear-gradient(180deg, #fff1f3 0%, #fff7f6 55%, var(--paper) 100%); }
+.hero-bg::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(rgb(173 45 71 / .16) 1.3px, transparent 1.8px) 0 0 / 26px 26px;
+  -webkit-mask-image: radial-gradient(70% 60% at 30% 40%, #000 0%, transparent 75%); mask-image: radial-gradient(70% 60% at 30% 40%, #000 0%, transparent 75%);
+}
+.blob { position: absolute; border-radius: 50%; will-change: transform; animation: blob 18s ease-in-out infinite alternate; }
+.hero-bg .b1 { width: 60vw; height: 60vw; right: -14vw; top: -18vw; background: radial-gradient(closest-side, rgb(212 86 110 / .42), transparent); }
+.hero-bg .b2 { width: 46vw; height: 46vw; left: -16vw; bottom: -20vw; background: radial-gradient(closest-side, rgb(231 179 74 / .28), transparent); animation-duration: 22s; animation-direction: alternate-reverse; }
+.hero-bg .b3 { width: 34vw; height: 34vw; left: 34%; top: 20%; background: radial-gradient(closest-side, rgb(255 138 162 / .30), transparent); animation-duration: 15s; }
+@keyframes blob { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(4vw, 3vw) scale(1.12); } 100% { transform: translate(-3vw, 5vw) scale(.94); } }
+
+/* ---------- Dải màu tràn hết chiều ngang (phần tử vẫn giữ khung giữa) ---------- */
+.band { isolation: isolate; }
+.band::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; pointer-events: none; }
+.count::before {
+  background:
+    radial-gradient(40% 60% at 85% 50%, rgb(255 138 162 / .22), transparent 70%),
+    linear-gradient(180deg, var(--paper), #fdeef0 35%, #fdeef0 70%, var(--paper));
+}
+.miss::before { background: radial-gradient(55% 70% at 80% 50%, #ffd9e0 0%, transparent 70%), linear-gradient(180deg, var(--paper), #fff0ec 50%, var(--paper)); }
+.qa::before {
+  background: radial-gradient(rgb(173 45 71 / .14) 1.3px, transparent 1.8px) 0 0 / 24px 24px;
+  -webkit-mask-image: radial-gradient(60% 55% at 70% 60%, #000, transparent 80%); mask-image: radial-gradient(60% 55% at 70% 60%, #000, transparent 80%);
+}
+/* Đường đồng mức như bản đồ, gợi "ghim địa điểm" */
+.bucket::before {
+  background:
+    repeating-radial-gradient(circle at 18% 70%, transparent 0 26px, rgb(173 45 71 / .07) 26px 27.5px),
+    repeating-radial-gradient(circle at 88% 20%, transparent 0 34px, rgb(0 150 125 / .07) 34px 35.5px);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent); mask-image: linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent);
+}
+.more::before { background: linear-gradient(180deg, var(--paper), #fff1f3 30%, #fff1f3 75%, var(--paper)); }
+
+/* Tim bay lên chậm sau phần "Nhớ" */
+.drift { position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; overflow: hidden; pointer-events: none; }
+.drift i { position: absolute; bottom: -60px; width: 26px; height: 26px; background: url("../icons/heart.svg") center / contain no-repeat; opacity: 0; animation: drift 16s linear infinite; will-change: transform, opacity; }
+.drift i:nth-child(1) { left: 6%; animation-delay: 0s; width: 22px; height: 22px; }
+.drift i:nth-child(2) { left: 18%; animation-delay: -4s; width: 34px; height: 34px; animation-duration: 19s; }
+.drift i:nth-child(3) { left: 31%; animation-delay: -9s; width: 18px; height: 18px; }
+.drift i:nth-child(4) { left: 47%; animation-delay: -2s; width: 28px; height: 28px; animation-duration: 21s; }
+.drift i:nth-child(5) { left: 58%; animation-delay: -12s; width: 20px; height: 20px; }
+.drift i:nth-child(6) { left: 69%; animation-delay: -6s; width: 38px; height: 38px; animation-duration: 23s; }
+.drift i:nth-child(7) { left: 80%; animation-delay: -14s; width: 24px; height: 24px; }
+.drift i:nth-child(8) { left: 90%; animation-delay: -8s; width: 30px; height: 30px; animation-duration: 18s; }
+.drift i:nth-child(9) { left: 97%; animation-delay: -3s; width: 16px; height: 16px; }
+@keyframes drift {
+  0% { transform: translate(0, 0) rotate(-10deg); opacity: 0; }
+  10% { opacity: .55; }
+  50% { transform: translate(30px, -55vh) rotate(12deg); }
+  85% { opacity: .4; }
+  100% { transform: translate(-20px, -110vh) rotate(-8deg); opacity: 0; }
+}
+
+/* Thư: nền giấy kẻ dòng màu hồng phấn */
+.letter-sec {
+  background:
+    repeating-linear-gradient(180deg, transparent 0 41px, rgb(173 45 71 / .07) 41px 42px),
+    radial-gradient(50% 40% at 75% 50%, rgb(255 255 255 / .7), transparent 70%),
+    linear-gradient(180deg, var(--paper) 0%, #f8e2e5 18%, #f8e2e5 82%, var(--paper) 100%);
+}
+
+/* ---------- Khối bo góc (tối / đỏ) ---------- */
+.panel { margin-inline: var(--gap); border-radius: var(--panel-r); overflow: hidden; isolation: isolate; }
+
+.map-sec {
+  background:
+    radial-gradient(55% 45% at 90% 0%, rgb(0 201 167 / .16), transparent 70%),
+    radial-gradient(50% 50% at 0% 100%, rgb(173 45 71 / .32), transparent 70%),
+    var(--night);
+}
+
+.album.panel, .wrapped.panel { width: auto; margin-block: clamp(40px, 6vw, 80px); padding-inline: max(20px, calc((100% - 1180px) / 2)); }
+.album.panel {
+  color: #f8eef0;
+  background: radial-gradient(60% 55% at 50% 62%, #4a1a2a 0%, transparent 70%), radial-gradient(40% 40% at 100% 0%, rgb(231 179 74 / .14), transparent 70%), var(--night);
+}
+.album.panel .album-copy p { color: rgb(248 238 240 / .72); }
+.album.panel .fan figure { box-shadow: 0 40px 60px -30px rgb(0 0 0 / .8), 0 0 0 6px #fff; }
+
+.wrapped.panel {
+  color: #fff;
+  background:
+    radial-gradient(45% 65% at 80% 45%, rgb(255 110 140 / .38), transparent 70%),
+    radial-gradient(40% 50% at 5% 100%, rgb(231 179 74 / .16), transparent 70%),
+    linear-gradient(135deg, #2c0f1f, #4d1632 55%, #2a0e1c);
+}
+.wrapped.panel .wrapped-copy p { color: rgb(255 255 255 / .78); }
+.wrapped.panel .story { box-shadow: 0 0 0 8px rgb(255 255 255 / .14), 0 50px 80px -40px rgb(30 0 10 / .8); }
+
+.privacy {
+  background:
+    radial-gradient(50% 60% at 100% 0%, rgb(255 138 162 / .35), transparent 70%),
+    linear-gradient(140deg, #ad2d47, #8b1e34);
+}
+/* Trái tim lớn mờ ở góc */
+.privacy::after { content: ""; position: absolute; right: -6%; bottom: -18%; width: min(520px, 60vw); aspect-ratio: 1; z-index: -1; background: url("../icons/heart.svg") center / contain no-repeat; opacity: .16; transform: rotate(-14deg); }
+
+/* Thẻ cho mục "Còn mấy thứ nữa" */
+.more-list li { padding: 22px; border-radius: 24px; background: rgb(255 255 255 / .8); box-shadow: 0 0 0 1px rgb(173 45 71 / .07), 0 24px 40px -34px rgb(60 10 20 / .45); transition: transform .35s var(--ease-out), box-shadow .35s; }
+.more-list li:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px rgb(173 45 71 / .12), 0 30px 50px -30px rgb(60 10 20 / .5); }
+
+/* ---------- Tải app: khối đỏ có mảng màu trôi ---------- */
+.cta.panel { position: relative; color: #fff; margin-bottom: var(--gap); background: linear-gradient(160deg, #c23a56, #8b1e34 70%); }
+.cta-bg { inset: 0; }
+.cta-bg .b1 { width: 55%; aspect-ratio: 1; height: auto; left: -12%; top: -30%; background: radial-gradient(closest-side, rgb(255 138 162 / .5), transparent); }
+.cta-bg .b2 { width: 50%; aspect-ratio: 1; height: auto; right: -10%; bottom: -35%; background: radial-gradient(closest-side, rgb(231 179 74 / .3), transparent); animation-duration: 20s; }
+.cta.panel p { color: rgb(255 255 255 / .82); }
+.cta.panel .cta-icon { box-shadow: 0 30px 50px -20px rgb(40 0 10 / .7), 0 0 0 6px rgb(255 255 255 / .16); }
+.cta.panel .btn.store:not(.btn-light) { background: #fff; color: var(--crimson-deep); box-shadow: 0 14px 30px -14px rgb(30 0 10 / .7); }
+.cta.panel .btn.store:not(.btn-light):hover { background: var(--rose); }
+.cta.panel .btn-light { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .55); }
+.cta.panel .btn-light:hover { background: rgb(255 255 255 / .1); color: #fff; }
+.cta.panel + .foot { margin-top: 0; }
+
+@media (max-width: 600px) {
+  .panel { border-radius: 28px; }
+  .more-list li { padding: 18px; }
+  .drift i:nth-child(n+7) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blob { animation: none; }
+  .drift { display: none; }
+}
