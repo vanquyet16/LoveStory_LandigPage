@@ -490,3 +490,6 @@ details[open] p { animation: open .4s var(--ease-out); }
   .reveal { opacity: 1; transform: none; }
   .react, .float-gem { display: none; }
 }
+
+/* Đoạn dẫn dưới tiêu đề Câu hỏi mỗi ngày */
+.qa-lead { margin-top: 16px; max-width: 46ch; color: var(--muted); font-size: 19px; }
