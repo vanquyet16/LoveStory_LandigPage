@@ -1,0 +1,21 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "bpm": 100,
+  "duration": 60,
+  "scenes": [
+    { "id": "hook",    "start": 0.0,  "end": 4.8,  "cues": { "hb1": [0.2, "heartbeat"], "hb2": [1.4, "heartbeat"], "words": [2.3, "whoosh"], "logo": [3.5, "sparkle"] } },
+    { "id": "days",    "start": 4.8,  "end": 9.6,  "cues": { "in": [0.0, "whoosh"], "count": [0.9, "ticks"], "done": [2.7, "ting"] } },
+    { "id": "notes",   "start": 9.6,  "end": 14.4, "cues": { "in": [0.0, "whoosh"], "bubble": [0.9, "pop"], "widget": [2.4, "ting"], "status": [3.3, "bubble"] } },
+    { "id": "miss",    "start": 14.4, "end": 19.2, "cues": { "in": [0.0, "whoosh"], "press": [1.0, "tap"], "burst": [1.1, "bubbles"], "buzz": [2.2, "buzz"], "toast": [2.5, "ting"] } },
+    { "id": "album",   "start": 19.2, "end": 24.0, "cues": { "in": [0.0, "whoosh"], "p1": [0.7, "shutter"], "p2": [1.0, "swish"], "p3": [1.3, "swish"], "p4": [1.6, "swish"], "react": [3.0, "pop"] } },
+    { "id": "map",     "start": 24.0, "end": 28.8, "cues": { "in": [0.0, "whoosh"], "move": [0.6, null], "pin": [2.6, "pin"], "card": [3.0, "chime"] } },
+    { "id": "quiz",    "start": 28.8, "end": 33.6, "cues": { "in": [0.0, "whoosh"], "question": [0.6, "pop"], "ring": [1.6, "rise"], "result": [3.2, "chime"] } },
+    { "id": "letter",  "start": 33.6, "end": 38.4, "cues": { "in": [0.0, "paper"], "seal": [1.5, "stamp"], "flip": [2.4, "ticks"], "open": [3.4, "unlock"] } },
+    { "id": "bucket",  "start": 38.4, "end": 43.2, "cues": { "in": [0.0, "whoosh"], "c1": [1.0, "check"], "c2": [1.6, "check"], "c3": [2.2, "check"], "pin": [3.0, "pin"] } },
+    { "id": "calendar","start": 43.2, "end": 48.0, "cues": { "in": [0.0, "whoosh"], "days": [0.8, "ticks"], "n1": [1.8, "bell"], "n2": [2.8, "bell"] } },
+    { "id": "wrapped", "start": 48.0, "end": 52.8, "cues": { "in": [0.0, "whoosh"], "w1": [0.6, "swish"], "w2": [1.0, "swish"], "w3": [1.4, "swish"], "w4": [1.8, "swish"], "riser": [2.4, "riser"] } },
+    { "id": "outro",   "start": 52.8, "end": 60.0, "cues": { "in": [0.0, "hit"], "qr": [0.3, "pop"], "paired": [1.9, "ting"], "privacy": [2.7, "whoosh"], "logo": [4.2, "hit"], "tag": [4.8, "sparkle"] } }
+  ]
+}

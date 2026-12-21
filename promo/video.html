@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Love Story · video quảng cáo</title>
+<link rel="stylesheet" href="video.css">
+</head>
+<body>
+<div id="stage">
+  <div id="bg"><div id="glow1"></div><div id="glow2"></div></div>
+  <div id="particles"></div>
+
+  <!-- 1. Mở đầu -->
+  <section class="scene" id="hook">
+    <div class="abs brand"><img src="../assets/img/icon-512.png" alt=""><span>Love Story</span></div>
+    <div class="abs ring"></div>
+    <div class="abs ring r2"></div>
+    <div class="abs bigheart"><img src="../assets/icons/heart.svg" alt=""></div>
+    <div class="hook-title" data-words>Chuyện của<br>hai đứa mình</div>
+    <div class="hook-sub" data-words>gói gọn trong một app.</div>
+  </section>
+
+  <!-- 2. Đếm ngày -->
+  <section class="scene" id="days">
+    <div class="head"><span class="kicker"><img src="../assets/icons/clock.svg" alt="">Đếm ngày yêu</span>
+      <h2 class="title" data-words>Từng ngày bên nhau,<br><em>đều được đếm</em></h2></div>
+    <div class="phone"><div class="screen"><div class="notch"></div><div class="sbar"><span>09:41</span><span>●●●</span></div>
+      <div class="days-wrap">
+        <div class="days-pair"><span class="ava a">A</span><img src="../assets/icons/heart.svg" alt=""><span class="ava e">E</span></div>
+        <p class="days-kicker">Đã bên nhau</p>
+        <p class="days-num" id="daysNum">0</p>
+        <p class="days-unit">ngày</p>
+        <span class="days-tick" id="daysTick">2 năm 3 tháng 6 ngày</span>
+        <div class="days-btns"><span class="b1">Nhớ</span><span class="b2">Nhắn</span></div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 3. Lời nhắn + widget -->
+  <section class="scene" id="notes">
+    <div class="head"><span class="kicker"><img src="../assets/icons/note.svg" alt="">Lời nhắn &amp; widget</span>
+      <h2 class="title" data-words>Một lời nhắn,<br><em>hiện ngay màn hình khoá</em></h2></div>
+    <div class="phone"><div class="screen dark-screen"><div class="notch"></div><div class="sbar"><span></span><span>●●●</span></div>
+      <div class="lock-time"><b>21:30</b><span>Thứ Bảy, 14 tháng 2</span></div>
+      <div class="widget">
+        <div class="wh"><img src="../assets/icons/note.svg" alt="">Lời nhắn của Em</div>
+        <div class="wt"><span class="old">Chạm để gửi lời nhắn đầu tiên</span><span class="new">Về nhớ ăn tối nha, thương 💕</span></div>
+        <div class="wm" id="wm">vừa xong</div>
+      </div>
+      <div class="bubble"><small>Em</small>Về nhớ ăn tối nha, thương 💕</div>
+      <span class="pill status-chip">🥰 Nhớ anh quá</span>
+    </div></div>
+  </section>
+
+  <!-- 4. Nhớ em -->
+  <section class="scene" id="miss">
+    <div class="head"><span class="kicker"><img src="../assets/icons/heart.svg" alt="">Nút Nhớ</span>
+      <h2 class="title" data-words>Nhớ là bấm.<br><em>Người ấy biết liền.</em></h2></div>
+    <div class="abs toast"><div class="ti"><img src="../assets/icons/heart.svg" alt=""></div><div><b>💗 Anh đang nhớ bạn</b><span>Vừa bấm Nhớ 3 lần</span></div></div>
+    <div class="abs miss-btn"><img src="../assets/icons/heart.svg" alt=""><b>Nhớ Em</b></div>
+    <div id="burstLayer"></div>
+  </section>
+
+  <!-- 5. Album -->
+  <section class="scene" id="album">
+    <div class="head"><span class="kicker"><img src="../assets/icons/album.svg" alt="">Album chung</span>
+      <h2 class="title" data-words>Ảnh của hai đứa,<br><em>cất chung một chỗ</em></h2></div>
+    <div class="abs photo" data-p="0"><img src="../assets/img/album-1.webp" alt=""><i>Đà Lạt · 03/2025</i></div>
+    <div class="abs photo" data-p="1"><img src="../assets/img/album-2.webp" alt=""><i>Sinh nhật Em</i></div>
+    <div class="abs photo" data-p="2"><img src="../assets/img/album-3.webp" alt=""><i>Biển Quy Nhơn</i></div>
+    <div class="abs photo" data-p="3"><img src="../assets/img/album-4.webp" alt=""><i>Tối thứ Bảy</i></div>
+    <div class="abs react" data-r="0">😍</div>
+    <div class="abs react" data-r="1">🥰</div>
+    <div class="abs react" data-r="2">❤️</div>
+  </section>
+
+  <!-- 6. Bản đồ -->
+  <section class="scene" id="map">
+    <div class="head"><span class="kicker"><img src="../assets/icons/location.svg" alt="">Chia sẻ vị trí</span>
+      <h2 class="title" data-words>Biết người ấy ở đâu,<br><em>khi cả hai cùng bật</em></h2></div>
+    <div class="map">
+      <svg viewBox="0 0 920 940" preserveAspectRatio="none">
+        <rect width="920" height="940" fill="#f3ece6"/>
+        <path d="M-20 700 C 200 620, 320 760, 520 640 S 860 520, 960 560" stroke="#bfe3f2" stroke-width="70" fill="none"/>
+        <g stroke="#fff" stroke-width="34" fill="none" stroke-linecap="round">
+          <path d="M60 -20 L 140 960"/><path d="M-20 220 L 960 300"/><path d="M420 -20 L 380 960"/><path d="M-20 470 L 960 420"/><path d="M720 -20 L 800 960"/>
+        </g>
+        <g fill="#dcebd2"><rect x="180" y="60" width="200" height="130" rx="26"/><rect x="480" y="330" width="210" height="60" rx="20"/><rect x="200" y="780" width="150" height="120" rx="26"/></g>
+        <path id="routeA" d="M150 160 C 260 260, 300 380, 430 450" stroke="#7aa7ff" stroke-width="10" stroke-dasharray="4 22" stroke-linecap="round" fill="none"/>
+        <path id="routeE" d="M780 820 C 680 700, 560 560, 470 470" stroke="#ff8aa5" stroke-width="10" stroke-dasharray="4 22" stroke-linecap="round" fill="none"/>
+      </svg>
+      <div class="abs mapava" data-who="a"><span class="ava a">A</span></div>
+      <div class="abs mapava" data-who="e"><span class="ava e">E</span></div>
+      <div class="abs pin"><img src="../assets/icons/location.svg" alt=""></div>
+    </div>
+    <div class="abs card placecard"><div class="pi"><img src="../assets/icons/couple.svg" alt=""></div><div><b>Hai bạn vừa cùng đến</b><span>Quán cà phê quen · 2 phút trước</span></div></div>
+  </section>
+
+  <!-- 7. Câu hỏi + quiz -->
+  <section class="scene" id="quiz">
+    <div class="head"><span class="kicker"><img src="../assets/icons/quiz.svg" alt="">Câu hỏi &amp; Quiz</span>
+      <h2 class="title" data-words>Hiểu nhau thêm<br><em>mỗi ngày một chút</em></h2></div>
+    <div class="abs card qcard"><small>Câu hỏi hôm nay</small><p>Món ăn người ấy mê nhất là gì?</p>
+      <div class="qans"><span>Anh: Lẩu Thái 🍲</span><span>Em: Lẩu Thái 🍲</span></div></div>
+    <div class="abs ring">
+      <svg viewBox="0 0 440 440"><circle cx="220" cy="220" r="190" stroke="#ffe0e6" stroke-width="36" fill="none"/>
+        <circle id="ringArc" cx="220" cy="220" r="190" stroke="url(#rg)" stroke-width="36" fill="none" stroke-linecap="round" transform="rotate(-90 220 220)" stroke-dasharray="1194" stroke-dashoffset="1194"/>
+        <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a97"/><stop offset="1" stop-color="#8455ee"/></linearGradient></defs></svg>
+      <div class="rv"><b id="ringNum">0%</b><span>Hiểu nhau</span></div>
+    </div>
+  </section>
+
+  <!-- 8. Thư hẹn giờ -->
+  <section class="scene" id="letter">
+    <div class="head"><span class="kicker"><img src="../assets/icons/letter.svg" alt="">Thư hẹn giờ</span>
+      <h2 class="title" data-words>Viết hôm nay,<br><em>hẹn ngày mới mở</em></h2></div>
+    <div class="abs envelope">
+      <div class="env-body">
+        <div class="env-letter"><p>Gửi Em của một năm sau,</p><span>Hôm nay mình vừa tròn hai năm. Anh muốn kể em nghe…</span></div>
+        <svg style="position:absolute;inset:0" viewBox="0 0 760 500" preserveAspectRatio="none"><path d="M0 500 L380 250 L760 500 Z" fill="#ffd3dc"/><path d="M0 0 L380 260 L0 500 Z" fill="#ffe4ea"/><path d="M760 0 L380 260 L760 500 Z" fill="#ffe4ea"/></svg>
+      </div>
+      <div class="env-flap"><svg viewBox="0 0 760 300" preserveAspectRatio="none"><path d="M0 0 L760 0 L380 290 Z" fill="#ffc2cf"/></svg></div>
+    </div>
+    <div class="abs seal"><img src="../assets/icons/lock.svg" alt=""></div>
+    <div class="abs datechip"><div class="card"><img src="../assets/icons/calendar.svg" alt=""><div><span>Mở vào</span><b id="openDate">14/02/2027</b></div></div></div>
+  </section>
+
+  <!-- 9. Bucket list -->
+  <section class="scene" id="bucket">
+    <div class="head"><span class="kicker"><img src="../assets/icons/checklist.svg" alt="">Điều muốn làm cùng nhau</span>
+      <h2 class="title" data-words>Cùng viết,<br><em>cùng gạch từng điều</em></h2></div>
+    <div class="abs card blist">
+      <div class="bitem" data-b="0"><div class="bcheck"><div class="fill"></div><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="btext"><b class="strike">Ngắm bình minh ở Đà Lạt<i></i></b><span>📍 Đồi chè Cầu Đất</span></div></div>
+      <div class="bitem" data-b="1"><div class="bcheck"><div class="fill"></div><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="btext"><b class="strike">Học nấu một món mới<i></i></b><span>Lần đầu nấu cho nhau ăn</span></div></div>
+      <div class="bitem" data-b="2"><div class="bcheck"><div class="fill"></div><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="btext"><b class="strike">Xem pháo hoa giao thừa<i></i></b><span>📍 Cầu Rồng, Đà Nẵng</span></div></div>
+      <div class="bitem" data-b="3"><div class="bcheck"><div class="fill"></div></div><div class="btext"><b class="strike">Đi biển mùa hè<i></i></b><span>Chưa làm · còn chờ hai bạn</span></div></div>
+    </div>
+  </section>
+
+  <!-- 10. Lịch -->
+  <section class="scene" id="calendar">
+    <div class="head"><span class="kicker"><img src="../assets/icons/calendar.svg" alt="">Lịch kỷ niệm</span>
+      <h2 class="title" data-words>Ngày quan trọng,<br><em>không lỡ ngày nào</em></h2></div>
+    <div class="abs card cal"><h4>Tháng 2 <span>2027</span></h4><div class="cgrid" id="cgrid"></div></div>
+    <div class="abs notif" data-n="0"><div class="ti">🎂</div><div><b>Mai là sinh nhật Em</b><span>Chuẩn bị gì đó thật đặc biệt nhé</span></div><small>9:00</small></div>
+    <div class="abs notif" data-n="1"><div class="ti">📸</div><div><b>Ngày này năm xưa</b><span>Hai bạn có 12 ảnh ở Đà Lạt</span></div><small>8:00</small></div>
+  </section>
+
+  <!-- 11. Wrapped -->
+  <section class="scene dark" id="wrapped">
+    <div class="head"><span class="kicker"><img src="../assets/icons/star.svg" alt="">Wrapped năm</span>
+      <h2 class="title" data-words>Nhìn lại<br><em>một năm của hai bạn</em></h2></div>
+    <div class="abs wcard wc1" data-w="0"><img src="../assets/icons/heart.svg" alt=""><b data-n="365">0</b><span>ngày bên nhau</span></div>
+    <div class="abs wcard wc2" data-w="1"><img src="../assets/icons/album.svg" alt=""><b data-n="1248">0</b><span>tấm ảnh chung</span></div>
+    <div class="abs wcard wc3" data-w="2"><img src="../assets/icons/note.svg" alt=""><b data-n="312">0</b><span>lời nhắn</span></div>
+    <div class="abs wcard wc4" data-w="3"><img src="../assets/icons/question.svg" alt=""><b data-n="86">0</b><span>câu hỏi đã trả lời</span></div>
+    <div class="abs wyear">Love Story · 2026</div>
+  </section>
+
+  <!-- 12. Kết -->
+  <section class="scene" id="outro">
+    <div class="head part-a"><span class="kicker"><img src="../assets/icons/couple.svg" alt="">Kết đôi</span>
+      <h2 class="title" data-words>Quét mã là<br><em>thành một đôi</em></h2></div>
+    <div class="abs qr part-a"><svg id="qrSvg" viewBox="0 0 29 29" shape-rendering="crispEdges"></svg><div class="scan"></div></div>
+    <div class="abs paired part-a"><span class="ava a">A</span><img src="../assets/icons/heart.svg" alt=""><span class="ava e">E</span></div>
+    <div class="abs card privacy part-a"><img src="../assets/icons/lock.svg" alt=""><div><b>Chỉ hai bạn thấy</b><span>Ảnh, lời nhắn, vị trí là của riêng hai người</span></div></div>
+    <div class="final">
+      <img class="ficon" src="../assets/img/icon-512.png" alt="">
+      <h1 data-words>Love Story</h1>
+      <p>Yêu nhau, nhớ từng ngày.</p>
+      <div class="stores"><span>App Store</span><span>Google Play</span></div>
+      <div class="soon">Sắp ra mắt</div>
+    </div>
+  </section>
+
+  <div id="grain"></div>
+  <div id="flash"></div>
+</div>
+<script src="video.js"></script>
+</body>
+</html>

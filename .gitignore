@@ -2,3 +2,6 @@
 .taste-skill/
 node_modules/
 .DS_Store
+
+# Khung hình, âm thanh và MP4 dựng ra từ promo/build.sh
+promo/out/
