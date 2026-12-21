@@ -1,0 +1,4 @@
+# Thư mục tạm của công cụ thiết kế / kiểm tra
+.taste-skill/
+node_modules/
+.DS_Store
