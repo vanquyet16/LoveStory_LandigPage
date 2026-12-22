@@ -3,28 +3,77 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Love Story — App cho hai người yêu nhau</title>
-  <meta name="description" content="Love Story là app cho hai người yêu nhau: đếm ngày bên nhau, xem nhau đang ở đâu, viết thư hẹn ngày mở, trả lời câu hỏi mỗi ngày và giữ chung một album.">
+  <title>App đếm ngày yêu cho cặp đôi | Love Story</title>
+  <meta name="description" content="Love Story là app đếm ngày yêu cho cặp đôi: widget ngoài màn hình chính, xem vị trí của nhau, album chung, thư hẹn ngày mở. Miễn phí, không quảng cáo.">
+  <link rel="canonical" href="https://lovestory-landing-page.genztech.ap.vn/">
+  <meta name="robots" content="max-image-preview:large">
   <meta name="theme-color" content="#AD2D47">
   <meta property="og:site_name" content="Love Story">
-  <meta property="og:title" content="Love Story — App cho hai người yêu nhau">
-  <meta property="og:description" content="Đếm ngày bên nhau, xem nhau trên bản đồ, viết thư hẹn ngày mở và giữ chung một album.">
+  <meta property="og:title" content="App đếm ngày yêu cho cặp đôi | Love Story">
+  <meta property="og:description" content="Love Story là app đếm ngày yêu cho cặp đôi: widget ngoài màn hình chính, xem vị trí của nhau, album chung, thư hẹn ngày mở. Miễn phí, không quảng cáo.">
+  <meta property="og:locale" content="vi_VN">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lovestory-landing-page.genztech.ap.vn/">
   <meta property="og:image" content="https://lovestory-landing-page.genztech.ap.vn/assets/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Love Story, app cho hai người yêu nhau">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Love Story — App cho hai người yêu nhau">
-  <meta name="twitter:description" content="Đếm ngày bên nhau, xem nhau trên bản đồ, viết thư hẹn ngày mở và giữ chung một album.">
+  <meta name="twitter:title" content="App đếm ngày yêu cho cặp đôi | Love Story">
+  <meta name="twitter:description" content="Love Story là app đếm ngày yêu cho cặp đôi: widget ngoài màn hình chính, xem vị trí của nhau, album chung, thư hẹn ngày mở. Miễn phí, không quảng cáo.">
   <meta name="twitter:image" content="https://lovestory-landing-page.genztech.ap.vn/assets/img/og.png">
-  <link rel="icon" href="assets/img/icon-32.png" sizes="32x32">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/img/icon-96.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="assets/img/icon-180.png">
   <link rel="preload" href="assets/fonts/BricolageGrotesque-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/PlusJakartaSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
   <script src="assets/js/config.js"></script>
   <script src="assets/js/site.js" defer></script>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://lovestory-landing-page.genztech.ap.vn/#website",
+   "name": "Love Story",
+   "url": "https://lovestory-landing-page.genztech.ap.vn/",
+   "inLanguage": "vi"
+  },
+  {
+   "@type": "MobileApplication",
+   "@id": "https://lovestory-landing-page.genztech.ap.vn/#app",
+   "name": "Love Story",
+   "url": "https://lovestory-landing-page.genztech.ap.vn/",
+   "description": "Love Story là app đếm ngày yêu cho cặp đôi: widget ngoài màn hình chính, xem vị trí của nhau, album chung, thư hẹn ngày mở. Miễn phí, không quảng cáo.",
+   "applicationCategory": "LifestyleApplication",
+   "operatingSystem": "iOS, Android",
+   "inLanguage": "vi",
+   "image": "https://lovestory-landing-page.genztech.ap.vn/assets/img/icon-512.png",
+   "screenshot": [
+    "https://lovestory-landing-page.genztech.ap.vn/assets/img/app/home-anh.webp",
+    "https://lovestory-landing-page.genztech.ap.vn/assets/img/app/question-mo.webp",
+    "https://lovestory-landing-page.genztech.ap.vn/assets/img/app/bucket.webp"
+   ],
+   "featureList": [
+    "Đếm ngày yêu",
+    "Widget ngoài màn hình chính",
+    "Xem vị trí của nhau",
+    "Album chung",
+    "Thư hẹn ngày mở",
+    "Mỗi ngày một câu hỏi",
+    "Lịch chung"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "VND"
+   }
+  }
+ ]
+}
+  </script>
 </head>
 <!-- Cả trang chia đôi: nửa trái là ngày (máy anh, theme sáng), nửa phải là đêm (máy em, theme tối).
      Hệ màu, chữ, khoảng cách: xem MASTER.md. -->
@@ -32,7 +81,7 @@
   <a class="skip" href="#noi-dung">Bỏ qua tới nội dung</a>
 
   <header class="top" data-top>
-    <a class="brand" href="./" rel="home">
+    <a class="brand" href="/" rel="home">
       <img src="assets/img/icon-64.png" width="32" height="32" alt="">
       <span>Love Story</span>
     </a>
@@ -40,7 +89,7 @@
       <a href="#tinh-nang">Tính năng</a>
       <a href="#rieng-tu">Riêng tư</a>
       <a href="#hoi-dap">Hỏi đáp</a>
-      <a href="ho-tro.html">Hỗ trợ</a>
+      <a href="/ho-tro">Hỗ trợ</a>
     </nav>
     <a class="btn btn-small" href="#tai-app">Tải app</a>
   </header>
@@ -53,7 +102,7 @@
         <h1 id="hero-title" class="hero-title">App cho <span class="nb">hai người yêu nhau.</span></h1>
         <div class="hero-grid">
           <div class="hero-side hero-l">
-            <p class="hero-lead">Đếm ngày bên nhau, xem nhau đang ở đâu, viết thư hẹn ngày mới mở và giữ chung một album.</p>
+            <p class="hero-lead">Đếm ngày yêu, xem nhau đang ở đâu, viết thư hẹn ngày mới mở và giữ chung một album.</p>
             <a class="btn store" data-store="ios" href="#tai-app">App Store <small>sắp ra mắt</small></a>
           </div>
 
@@ -84,7 +133,7 @@
     <section class="sx count" id="tinh-nang" aria-labelledby="count-title">
       <h2 id="count-title" class="duo reveal">Bên nhau bao lâu rồi?</h2>
       <div class="half day reveal">
-        <p class="lead">Nhập ngày hai bạn bắt đầu yêu để xem thử. Trong app, con số này nằm ở màn Chúng mình và chạy tới từng giây.</p>
+        <p class="lead">Nhập ngày hai bạn bắt đầu yêu để tính xem đã bao nhiêu ngày. Trong app, con số này nằm ở màn Chúng mình và chạy tới từng giây.</p>
         <label class="date-field">
           <span>Ngày bắt đầu yêu</span>
           <input type="date" data-start value="2023-06-14">
@@ -353,7 +402,7 @@
         <p class="lead">Album, thư, câu trả lời và vị trí chỉ hai người trong cặp đôi xem được. App không có quảng cáo và không bán dữ liệu.</p>
       </div>
       <div class="half night reveal">
-        <p class="lead">Không dùng nữa thì xoá tài khoản ngay trong app: Hồ sơ → Quyền riêng tư &amp; bảo mật → Xoá tài khoản. <a href="xoa-tai-khoan.html">Xem những gì bị xoá</a>.</p>
+        <p class="lead">Không dùng nữa thì xoá tài khoản ngay trong app: Hồ sơ → Quyền riêng tư &amp; bảo mật → Xoá tài khoản. <a href="/xoa-tai-khoan">Xem những gì bị xoá</a>.</p>
       </div>
     </section>
 
@@ -362,11 +411,13 @@
       <h2 id="faq-title" class="duo reveal">Hỏi đáp</h2>
       <dl class="ledger qa-ledger">
         <div class="reveal"><dt>Có cần cả hai cùng cài không?</dt><dd>Có. Mỗi người tạo một tài khoản, rồi kết đôi bằng mã mời hoặc mã QR. Từ đó, thứ gì hai bạn thêm vào thì cả hai cùng thấy.</dd></div>
+        <div class="reveal"><dt>Có widget đếm ngày yêu không?</dt><dd>Có. Đặt widget ra màn hình chính là thấy số ngày yêu, ảnh và lời nhắn của nhau, không cần mở app.</dd></div>
+        <div class="reveal"><dt>Yêu xa dùng được không?</dt><dd>Được. Hai bạn vẫn thêm ảnh vào album chung, gửi thư hẹn ngày mở và trả lời câu hỏi mỗi ngày. Bật chia sẻ vị trí thì bản đồ hiện hai người đang cách nhau bao xa.</dd></div>
         <div class="reveal"><dt>Đăng nhập bằng gì?</dt><dd>Email (có mã xác nhận gửi về hộp thư), tài khoản Google, hoặc Apple trên iPhone.</dd></div>
         <div class="reveal"><dt>Người yêu có xem được vị trí của mình mọi lúc không?</dt><dd>Không, chỉ khi bạn bật chia sẻ. Đầu màn bản đồ luôn ghi bạn đang chia sẻ hay không. Bạn có thể chỉ hiện khu vực, tạm ẩn hoặc tắt. Vị trí cũ quá 12 giờ tự xoá.</dd></div>
-        <div class="reveal"><dt>Chia tay thì dữ liệu ra sao?</dt><dd>Huỷ kết đôi là dừng chia sẻ vị trí và xoá vị trí của cả hai. Muốn xoá tài khoản thì xem <a href="xoa-tai-khoan.html">trang Xoá tài khoản</a>.</dd></div>
+        <div class="reveal"><dt>Chia tay thì dữ liệu ra sao?</dt><dd>Huỷ kết đôi là dừng chia sẻ vị trí và xoá vị trí của cả hai. Muốn xoá tài khoản thì xem <a href="/xoa-tai-khoan">trang Xoá tài khoản</a>.</dd></div>
         <div class="reveal"><dt>App có tốn tiền không?</dt><dd>Hiện tại miễn phí.</dd></div>
-        <div class="reveal"><dt>Cần hỏi thêm thì liên hệ ở đâu?</dt><dd>Gửi góp ý ngay trong app (kèm ảnh chụp màn hình được), hoặc xem trang <a href="ho-tro.html">Hỗ trợ</a>.</dd></div>
+        <div class="reveal"><dt>Cần hỏi thêm thì liên hệ ở đâu?</dt><dd>Gửi góp ý ngay trong app (kèm ảnh chụp màn hình được), hoặc xem trang <a href="/ho-tro">Hỗ trợ</a>.</dd></div>
       </dl>
     </section>
 
@@ -389,10 +440,10 @@
     <div class="foot-day">
       <div class="foot-brand"><img src="assets/img/icon-64.png" alt="" width="28" height="28"> Love Story</div>
       <nav aria-label="Pháp lý và hỗ trợ">
-        <a href="chinh-sach-quyen-rieng-tu.html">Chính sách quyền riêng tư</a>
-        <a href="dieu-khoan.html">Điều khoản sử dụng</a>
-        <a href="ho-tro.html">Hỗ trợ</a>
-        <a href="xoa-tai-khoan.html">Xoá tài khoản</a>
+        <a href="/chinh-sach-quyen-rieng-tu">Chính sách quyền riêng tư</a>
+        <a href="/dieu-khoan">Điều khoản sử dụng</a>
+        <a href="/ho-tro">Hỗ trợ</a>
+        <a href="/xoa-tai-khoan">Xoá tài khoản</a>
       </nav>
     </div>
     <div class="foot-night">
