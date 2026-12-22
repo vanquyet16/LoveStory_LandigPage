@@ -41,6 +41,41 @@
     addEventListener('scroll', onScroll, { passive: true });
   }
 
+  // ---------- Tiêu đề trồi lên từng từ ----------
+  // Bọc mỗi từ: .w (đường cắt) > .wi (chữ). Chạy trước khi nhân bản lớp đêm ở màn đầu để hai lớp giống nhau.
+  const splitWords = (el, baseDelay = 0) => {
+    if (!el || el.dataset.split) return;
+    el.dataset.split = '1';
+    const walk = (node) => {
+      [...node.childNodes].forEach((n) => {
+        if (n.nodeType === 1) { walk(n); return; }
+        if (n.nodeType !== 3) return;
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.append(part); return; }
+          const w = document.createElement('span');
+          w.className = 'w';
+          const wi = document.createElement('span');
+          wi.className = 'wi';
+          wi.textContent = part;
+          w.append(wi);
+          frag.append(w);
+        });
+        n.replaceWith(frag);
+      });
+    };
+    walk(el);
+    el.style.setProperty('--d', `${baseDelay}ms`);
+    $$('.wi', el).forEach((wi, i) => wi.style.setProperty('--w', i));
+  };
+  if (!reduce) {
+    splitWords($('.hero-title'), 60);
+    $$('h2.duo').forEach((h) => splitWords(h));
+  }
+  // Tiêu đề lá thư không có .reveal (section ghim): tự hiện khi vào màn hình
+  const letterTitle = $('#letter-title');
+
   // ---------- Hiện dần khi cuộn tới ----------
   const io = new IntersectionObserver(
     (entries) => entries.forEach((e) => {
@@ -62,6 +97,33 @@
     }, { threshold });
     o.observe(el);
   };
+  if (letterTitle && !letterTitle.classList.contains('reveal')) onceVisible(letterTitle, () => $$('.wi', letterTitle).forEach((w) => w.classList.add('in')), 0.5);
+
+  // ---------- Nghiêng 3D điện thoại theo chuột (chỉ chuột, không chạm) ----------
+  if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    $$('.sx .phone').forEach((ph) => {
+      let raf = 0;
+      ph.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          const r = ph.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          ph.style.setProperty('--rx', `${(-y * 8).toFixed(2)}deg`);
+          ph.style.setProperty('--ry', `${(x * 12).toFixed(2)}deg`);
+          ph.classList.add('is-tilt', 'was-tilt');
+        });
+      });
+      ph.addEventListener('pointerleave', () => {
+        cancelAnimationFrame(raf);
+        ph.classList.remove('is-tilt');
+        ph.style.removeProperty('--rx');
+        ph.style.removeProperty('--ry');
+      });
+    });
+  }
+
   /** Theo dõi phần tử đang hiện hay không (để dừng vòng lặp khi khuất). */
   const watchVisible = (el, cb, threshold = 0.2) => {
     if (!el) return;
@@ -112,13 +174,15 @@
       [100, '100 ngày'], [365, '1 năm'], [500, '500 ngày'], [730, '2 năm'], [1000, '1.000 ngày'],
       [1095, '3 năm'], [1500, '1.500 ngày'], [1826, '5 năm'], [2000, '2.000 ngày'], [3000, '3.000 ngày'], [3652, '10 năm'],
     ];
-    const render = () => {
+    /** anim = false: chỉ điền chữ và danh sách, không chạy số (dùng lúc tải để chiều cao trang không đổi khi cuộn qua). */
+    const render = (anim = true) => {
       const [y, m, d] = (startInput.value || '').split('-').map(Number);
       if (!y) return;
       const start = new Date(y, m - 1, d);
       const now = new Date();
       const days = Math.max(0, daysBetween(start, now));
-      animateTo(days);
+      if (anim) animateTo(days);
+      else roll.textContent = nf.format(days);
       $('[data-break]').textContent = days === 0 ? 'Hôm nay là ngày đầu tiên' : ymdText(ymd(start, now));
       const list = $('[data-milestones]');
       const nextIdx = MARKS.findIndex(([n]) => n > days);
@@ -131,8 +195,10 @@
         return `<li class="${cls}"><b>${label}</b><span>${fmtDate(at)}${left}</span></li>`;
       }).join('');
     };
-    startInput.addEventListener('input', render);
-    onceVisible(roll, render, 0.4);
+    startInput.addEventListener('input', () => render());
+    render(false);
+    // Số lăn từ 0 khi phần này vào màn hình (chỉ đổi chữ, không đổi chiều cao)
+    if (!reduce) onceVisible(roll, () => { shown = 0; render(); }, 0.4);
   }
 
   // ---------- Màn đầu: lớp đêm nhân bản từ lớp ngày, cắt theo đường nối --cut ----------
@@ -169,10 +235,16 @@
       handle.setAttribute('aria-valuetext', value > 92 ? 'Máy Minh' : value < 8 ? 'Máy Linh' : 'Mỗi máy một nửa');
     };
     // Tay nắm nằm ở dải chuyển màu dưới đồng hồ giây, không che số ngày hay nút
+    // Đo theo bố cục (offsetTop), không theo getBoundingClientRect: lúc tải điện thoại đang trồi lên
+    // (transform dịch 48px, scale .94) nên đo theo khung nhìn sẽ đặt tay nắm và đường nối lệch chỗ
+    const docTop = (el) => { let y = 0; for (let n = el; n; n = n.offsetParent) y += n.offsetTop; return y; };
     const placeHandle = () => {
-      const p = phone.getBoundingClientRect();
-      const h = hero.getBoundingClientRect();
-      hero.style.setProperty('--hy', `${Math.round(p.top - h.top + p.height * 0.72)}px`);
+      const top = docTop(phone) - docTop(hero);
+      const height = phone.offsetHeight;
+      hero.style.setProperty('--hy', `${Math.round(top + height * 0.72)}px`);
+      // Đường nối chỉ dài bằng điện thoại
+      hero.style.setProperty('--sy', `${Math.round(top)}px`);
+      hero.style.setProperty('--sh', `${Math.round(height)}px`);
     };
     placeHandle();
     addEventListener('resize', placeHandle, { passive: true });
@@ -183,21 +255,66 @@
       const r = hero.getBoundingClientRect();
       return ((e.clientX - r.left) / r.width) * 100;
     };
+    // Kéo: bắt đầu từ tay nắm, từ dải 72px quanh đường nối, hoặc từ màn điện thoại.
+    // Bắt pointer ở cả khối hero nên kéo nhanh ra ngoài tay nắm vẫn theo; chặn kéo-thả ảnh mặc định của trình duyệt.
     let dragging = false;
-    const down = (e) => {
+    let grabDx = 0;
+    const screen = $('.screen', phone);
+    const canGrab = (e) => {
+      if (e.target.closest('a, button:not(.seam-handle), input')) return false;
+      if (e.target.closest('.seam-handle') || screen.contains(e.target)) return true;
+      const r = hero.getBoundingClientRect();
+      return Math.abs(e.clientX - (r.left + (r.width * value) / 100)) < 36;
+    };
+    // Ngón tay đặt trên màn điện thoại: chờ xem là vuốt ngang (kéo đường nối) hay vuốt dọc (cuộn trang)
+    let pending = null;
+    const start = (e, fromHandle) => {
       touch();
       dragging = true;
+      pending = null;
+      // Kéo từ tay nắm thì giữ nguyên khoảng lệch để tay nắm không giật về dưới ngón tay
+      grabDx = fromHandle ? fromEvent(e) - value : 0;
+      hero.classList.add('is-dragging');
       handle.classList.add('is-drag');
-      handle.setPointerCapture?.(e.pointerId);
-      set(fromEvent(e));
+      hero.setPointerCapture?.(e.pointerId);
+      set(fromEvent(e) - grabDx);
     };
-    handle.addEventListener('pointerdown', down);
-    handle.addEventListener('pointermove', (e) => dragging && set(fromEvent(e)));
-    const up = () => { dragging = false; handle.classList.remove('is-drag'); };
-    handle.addEventListener('pointerup', up);
-    handle.addEventListener('pointercancel', up);
-    // Chạm vào màn hình điện thoại: đường nối nhảy tới chỗ chạm
-    $('.screen', phone).addEventListener('click', (e) => { touch(); set(fromEvent(e)); });
+    hero.addEventListener('pointerdown', (e) => {
+      if (e.button > 0 || !canGrab(e)) return;
+      const onHandle = !!e.target.closest('.seam-handle');
+      const r = hero.getBoundingClientRect();
+      const nearSeam = Math.abs(e.clientX - (r.left + (r.width * value) / 100)) < 36;
+      e.preventDefault();
+      if (e.pointerType === 'touch' && !onHandle && !nearSeam) {
+        pending = { id: e.pointerId, x: e.clientX, y: e.clientY };
+        return;
+      }
+      start(e, onHandle);
+    });
+    hero.addEventListener('pointermove', (e) => {
+      if (pending && e.pointerId === pending.id) {
+        const dx = Math.abs(e.clientX - pending.x);
+        const dy = Math.abs(e.clientY - pending.y);
+        if (dy > 8 && dy > dx) pending = null;
+        else if (dx > 8) start(e, false);
+        return;
+      }
+      if (dragging) set(fromEvent(e) - grabDx);
+    });
+    const up = (e) => {
+      // Chạm nhẹ lên màn điện thoại (không vuốt): đường nối nhảy tới chỗ chạm
+      if (pending && e.type === 'pointerup') { touch(); set(fromEvent(e)); }
+      pending = null;
+      if (!dragging) return;
+      dragging = false;
+      hero.classList.remove('is-dragging');
+      handle.classList.remove('is-drag');
+    };
+    hero.addEventListener('pointerup', up);
+    hero.addEventListener('pointercancel', up);
+    // Chạm bằng ngón tay: phần tử con giữ pointer ngầm định, khi chuyển sang hero thì con phát lostpointercapture (nổi bọt lên đây), bỏ qua
+    hero.addEventListener('lostpointercapture', (e) => { if (e.target === hero) up(e); });
+    hero.addEventListener('dragstart', (e) => e.preventDefault());
     handle.addEventListener('keydown', (e) => {
       const step = e.shiftKey ? 20 : 5;
       const map = { ArrowLeft: -step, ArrowDown: -step, ArrowRight: step, ArrowUp: step };
@@ -206,21 +323,29 @@
       if (e.key === 'End') { e.preventDefault(); touch(); set(100); }
     });
 
+    // Bật chuỗi xuất hiện của màn đầu ở khung hình kế tiếp (để trạng thái ban đầu kịp vẽ)
+    requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('is-ready')));
+
     // Chuyển động chính: màn đêm trượt từ mép phải vào giữa điện thoại (700ms), dừng ngay khi người xem chạm
     if (reduce) {
       set(50);
     } else {
-      set(100);
+      // Bắt đầu từ mép phải điện thoại (không phải mép phải trang) để tay nắm hiện ra ngay trên máy
+      const hr = hero.getBoundingClientRect();
+      const pr = phone.getBoundingClientRect();
+      const from = hr.width ? clamp(((pr.right - hr.left) / hr.width) * 100 - 1, 51, 100) : 100;
+      set(from);
       const DUR = 700;
       let t0 = 0;
       const intro = (t) => {
         if (touched) return;
         if (!t0) t0 = t;
         const k = clamp((t - t0) / DUR, 0, 1);
-        set(100 - 50 * easeOut(k));
+        set(from - (from - 50) * easeOut(k));
         if (k < 1) requestAnimationFrame(intro);
       };
-      setTimeout(() => requestAnimationFrame(intro), 250);
+      // Chờ điện thoại nổi lên xong rồi mới quét màn tối vào
+      setTimeout(() => requestAnimationFrame(intro), 950);
     }
   }
 
@@ -318,7 +443,7 @@
       restart(tapBtn, 'is-hit');
       if (reduce) { arrive(); return; }
       if (gotInView()) { launch(); return; }
-      // Người xem vừa bấm thử mà chưa thấy máy Linh: cuộn tới trước, tim bay vào từ phía máy Minh
+      // Chỉ chạy khi người xem tự bấm: chưa thấy máy Linh thì cuộn tới trước, tim bay vào từ phía máy Minh
       target.scrollIntoView({ behavior: 'smooth', block: 'center' });
       let done = false;
       const go = () => { if (done) return; done = true; removeEventListener('scrollend', go); launch(); };
@@ -364,7 +489,8 @@
     tapBtn.addEventListener('click', fire);
     tapBtn.addEventListener('keydown', (e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), fire()));
     $('[data-miss-btn]', miss).addEventListener('click', fire);
-    onceVisible(target, () => setTimeout(() => flying || today || fire(), 600), 0.6);
+    // Tự bay một lần cho người xem thấy; bỏ qua nếu họ đã cuộn đi (vd. bấm menu nhảy qua) để không bao giờ giật trang
+    onceVisible(target, () => setTimeout(() => { if (!flying && !today && gotInView()) fire(); }, 600), 0.6);
   }
 
   // ---------- Thư hẹn giờ: cuộn mở phong bì ----------
