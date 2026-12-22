@@ -84,20 +84,7 @@
   const ymdText = ({ y, m, d }) => [y && `${y} năm`, m && `${m} tháng`, `${d} ngày`].filter(Boolean).join(', ');
   const fmtDate = (d) => d.toLocaleDateString('vi-VN', { day: 'numeric', month: 'long', year: 'numeric' });
 
-  // Màn hình mẫu ở đầu trang: ngày bắt đầu mẫu, đồng hồ chạy theo giây
-  const demoStart = new Date(2023, 5, 14);
   const pad = (n) => String(n).padStart(2, '0');
-  const tickHero = () => {
-    const now = new Date();
-    const days = daysBetween(demoStart, now);
-    const p = ymd(demoStart, now);
-    $$('[data-days]').forEach((n) => (n.textContent = nf.format(days)));
-    $$('[data-tick]').forEach((n) => (n.textContent = `${p.y} năm ${p.m} tháng · ${pad(now.getHours())} giờ ${pad(now.getMinutes())} phút ${pad(now.getSeconds())} giây`));
-    $$('[data-clock]').forEach((n) => (n.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}`));
-    $$('.small-days').forEach((n) => (n.firstChild.textContent = `${nf.format(days)} `));
-  };
-  tickHero();
-  setInterval(tickHero, 1000);
 
   // Phần "Mỗi ngày đều được đếm": chọn ngày → số lăn tới kết quả + các mốc sắp tới
   const startInput = $('[data-start]');
@@ -148,59 +135,92 @@
     onceVisible(roll, render, 0.4);
   }
 
-  // ---------- Đường nối máy anh / máy em ----------
-  const seamPhone = $('[data-seam]');
-  if (seamPhone) {
-    const screen = $('.screen', seamPhone);
-    const handle = $('.seam-handle', seamPhone);
-    let value = 50;
+  // ---------- Màn đầu: lớp đêm nhân bản từ lớp ngày, cắt theo đường nối --cut ----------
+  const hero = $('[data-hero]');
+  if (hero) {
+    const day = $('[data-hero-day]', hero);
+    // Nhân bản để chữ chỉ viết một lần; bản đêm chỉ để nhìn (aria-hidden + inert, chuột đi xuyên qua)
+    const night = day.cloneNode(true);
+    night.classList.replace('on-day', 'on-night');
+    night.removeAttribute('data-hero-day');
+    night.setAttribute('aria-hidden', 'true');
+    night.inert = true;
+    $$('[id]', night).forEach((n) => n.removeAttribute('id'));
+    // Lớp đêm dùng ảnh chụp giao diện tối trên máy Linh
+    $$('img[data-night-src]', night).forEach((img) => { img.src = img.dataset.nightSrc; img.alt = ''; img.removeAttribute('fetchpriority'); });
+    const h1 = $('h1', night);
+    if (h1) {
+      const p = document.createElement('p');
+      p.className = h1.className;
+      p.innerHTML = h1.innerHTML;
+      h1.replaceWith(p);
+    }
+    day.after(night);
+
+    const handle = $('.seam-handle', hero);
+    const phone = $('[data-seam-screen]', day);
+    handle.hidden = false;
+    let value = 100;
     let touched = false;
     const set = (v) => {
       value = clamp(v, 0, 100);
-      seamPhone.style.setProperty('--seam', `${value}%`);
+      hero.style.setProperty('--cut', `${value}%`);
       handle.setAttribute('aria-valuenow', Math.round(value));
-      handle.setAttribute('aria-valuetext', value > 92 ? 'Máy anh' : value < 8 ? 'Máy em' : 'Mỗi máy một nửa');
+      handle.setAttribute('aria-valuetext', value > 92 ? 'Máy Minh' : value < 8 ? 'Máy Linh' : 'Mỗi máy một nửa');
     };
+    // Tay nắm nằm ở dải chuyển màu dưới đồng hồ giây, không che số ngày hay nút
+    const placeHandle = () => {
+      const p = phone.getBoundingClientRect();
+      const h = hero.getBoundingClientRect();
+      hero.style.setProperty('--hy', `${Math.round(p.top - h.top + p.height * 0.72)}px`);
+    };
+    placeHandle();
+    addEventListener('resize', placeHandle, { passive: true });
+    document.fonts?.ready.then(placeHandle);
+
+    const touch = () => { touched = true; handle.classList.add('is-touched'); };
     const fromEvent = (e) => {
-      const r = screen.getBoundingClientRect();
+      const r = hero.getBoundingClientRect();
       return ((e.clientX - r.left) / r.width) * 100;
     };
     let dragging = false;
     const down = (e) => {
-      touched = true;
+      touch();
       dragging = true;
       handle.classList.add('is-drag');
-      screen.setPointerCapture?.(e.pointerId);
+      handle.setPointerCapture?.(e.pointerId);
       set(fromEvent(e));
     };
-    screen.addEventListener('pointerdown', down);
-    screen.addEventListener('pointermove', (e) => dragging && set(fromEvent(e)));
+    handle.addEventListener('pointerdown', down);
+    handle.addEventListener('pointermove', (e) => dragging && set(fromEvent(e)));
     const up = () => { dragging = false; handle.classList.remove('is-drag'); };
-    screen.addEventListener('pointerup', up);
-    screen.addEventListener('pointercancel', up);
+    handle.addEventListener('pointerup', up);
+    handle.addEventListener('pointercancel', up);
+    // Chạm vào màn hình điện thoại: đường nối nhảy tới chỗ chạm
+    $('.screen', phone).addEventListener('click', (e) => { touch(); set(fromEvent(e)); });
     handle.addEventListener('keydown', (e) => {
       const step = e.shiftKey ? 20 : 5;
       const map = { ArrowLeft: -step, ArrowDown: -step, ArrowRight: step, ArrowUp: step };
-      if (e.key in map) { e.preventDefault(); touched = true; set(value + map[e.key]); }
-      if (e.key === 'Home') { e.preventDefault(); touched = true; set(0); }
-      if (e.key === 'End') { e.preventDefault(); touched = true; set(100); }
+      if (e.key in map) { e.preventDefault(); touch(); set(value + map[e.key]); }
+      if (e.key === 'Home') { e.preventDefault(); touch(); set(0); }
+      if (e.key === 'End') { e.preventDefault(); touch(); set(100); }
     });
-    // Lướt mẫu một lần để người xem biết kéo được (dừng ngay khi người xem chạm)
-    if (!reduce) {
-      const keys = [[0, 50], [900, 50], [1900, 78], [3100, 26], [4100, 50]];
-      const t0 = performance.now();
+
+    // Chuyển động chính: màn đêm trượt từ mép phải vào giữa điện thoại (700ms), dừng ngay khi người xem chạm
+    if (reduce) {
+      set(50);
+    } else {
+      set(100);
+      const DUR = 700;
+      let t0 = 0;
       const intro = (t) => {
         if (touched) return;
-        // Mốc của rAF có thể sớm hơn t0 một chút → kẹp về 0 để không lấy keys[-1]
-        const el = Math.max(0, t - t0);
-        const i = keys.findIndex(([at]) => at > el);
-        if (i === -1) { set(50); return; }
-        const [a, va] = keys[i - 1];
-        const [b, vb] = keys[i];
-        set(va + (vb - va) * easeInOut((el - a) / (b - a)));
-        requestAnimationFrame(intro);
+        if (!t0) t0 = t;
+        const k = clamp((t - t0) / DUR, 0, 1);
+        set(100 - 50 * easeOut(k));
+        if (k < 1) requestAnimationFrame(intro);
       };
-      requestAnimationFrame(intro);
+      setTimeout(() => requestAnimationFrame(intro), 250);
     }
   }
 
@@ -209,13 +229,10 @@
   if (mapSec) {
     const stage = $('.map-stage', mapSec);
     const svg = $('.map-art', mapSec);
-    svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
     const [routeA, routeE] = $$('.route', svg);
     const pinA = $('[data-pin="a"]', mapSec);
     const pinE = $('[data-pin="e"]', mapSec);
     const heart = $('.meet-heart', mapSec);
-    const state = $('[data-map-state]', mapSec);
-    const speed = $('[data-map-speed]', mapSec);
     const lenA = routeA.getTotalLength();
     const lenE = routeE.getTotalLength();
     const place = (pin, path, len, t) => {
@@ -232,14 +249,6 @@
       const e = place(pinE, routeE, lenE, t);
       heart.style.left = `${(a.x + e.x) / 2}px`;
       heart.style.top = `${(a.y + e.y) / 2 - 30}px`;
-      const km = 4.2 * (1 - t);
-      if (t >= 1) {
-        state.textContent = 'Đang ở cạnh nhau';
-        speed.textContent = 'vừa xong';
-      } else {
-        state.textContent = km >= 1 ? `Cách nhau ${km.toFixed(1).replace('.', ',')} km` : `Cách nhau ${Math.round(km * 1000)} m`;
-        speed.textContent = `đang đi · ${Math.round(8 + 14 * Math.sin(t * Math.PI))} km/h`;
-      }
     };
     draw();
     addEventListener('resize', draw, { passive: true });
@@ -267,7 +276,7 @@
     }
   }
 
-  // ---------- Nhớ em ----------
+  // ---------- Nhớ: bấm trên máy Minh, tim bay qua đường nối sang máy Linh ----------
   const miss = $('[data-miss]');
   if (miss) {
     const tapBtn = $('[data-miss-tap]', miss);
@@ -275,59 +284,87 @@
     const push = $('[data-push]', miss);
     const body = $('[data-push-body]', miss);
     const burst = $('[data-burst]', miss);
+    const got = $('[data-got]', miss);
+    const count = $('[data-miss-n]', miss);
     let today = 0;
     let hideTimer = 0;
+    const restart = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+    const arrive = () => {
+      count.textContent = today;
+      // Câu chữ giống thông báo thật của app
+      body.textContent = today <= 1 ? 'Chạm vào để gửi lại Minh một cái ôm nhé!' : `Hôm nay Minh đã nhớ bạn ${today} lần rồi đó!`;
+      push.classList.add('show');
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => push.classList.remove('show'), 3600);
+      restart(got, 'is-beat');
+      if (reduce) return;
+      for (let i = 0; i < 7; i++) {
+        const h = document.createElement('i');
+        burst.appendChild(h);
+        const ang = (Math.PI * 2 * i) / 7 + Math.random() * 0.4;
+        const dist = 44 + Math.random() * 22;
+        h.animate([
+          { transform: 'translate(-50%,-50%) scale(.3)', opacity: 0 },
+          { transform: `translate(calc(-50% + ${Math.cos(ang) * dist * 0.5}px), calc(-50% + ${Math.sin(ang) * dist * 0.5}px)) scale(1)`, opacity: 1, offset: 0.35 },
+          { transform: `translate(calc(-50% + ${Math.cos(ang) * dist}px), calc(-50% + ${Math.sin(ang) * dist - 10}px)) scale(.7)`, opacity: 0 },
+        ], { duration: 820, delay: 120, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }).onfinish = () => h.remove();
+      }
+    };
+    let flying = 0;
+    /** Máy Linh có nằm trọn trong màn hình không (trên điện thoại hai máy xếp dọc). */
+    const gotInView = () => { const r = got.getBoundingClientRect(); return r.top >= 60 && r.bottom <= innerHeight - 20; };
     const fire = () => {
       today += 1;
-      tapBtn.classList.remove('is-hit');
-      void tapBtn.offsetWidth;
-      tapBtn.classList.add('is-hit');
-      // Câu chữ giống thông báo thật của app
-      body.textContent = today <= 1 ? 'Chạm vào để gửi lại Anh một cái ôm nhé!' : `Hôm nay Anh đã nhớ bạn ${today} lần rồi đó!`;
-      const show = () => {
-        push.classList.add('show');
-        clearTimeout(hideTimer);
-        hideTimer = setTimeout(() => push.classList.remove('show'), 3600);
-        if (reduce) return;
-        for (let i = 0; i < 7; i++) {
-          const h = document.createElement('i');
-          burst.appendChild(h);
-          const ang = (Math.PI * 2 * i) / 7 + Math.random() * 0.5;
-          const dist = 50 + Math.random() * 40;
-          h.animate([
-            { transform: 'translate(-50%,-50%) scale(.3)', opacity: 1 },
-            { transform: `translate(calc(-50% + ${Math.cos(ang) * dist}px), calc(-50% + ${Math.sin(ang) * dist - 20}px)) scale(1)`, opacity: 0 },
-          ], { duration: 900 + Math.random() * 300, easing: 'cubic-bezier(.22,1,.36,1)' }).onfinish = () => h.remove();
-        }
-      };
-      if (reduce) { show(); return; }
+      restart(tapBtn, 'is-hit');
+      if (reduce) { arrive(); return; }
+      if (gotInView()) { launch(); return; }
+      // Người xem vừa bấm thử mà chưa thấy máy Linh: cuộn tới trước, tim bay vào từ phía máy Minh
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      let done = false;
+      const go = () => { if (done) return; done = true; removeEventListener('scrollend', go); launch(); };
+      addEventListener('scrollend', go, { once: true });
+      setTimeout(go, 900);
+    };
+    const launch = () => {
       const a = tapBtn.getBoundingClientRect();
-      const b = target.getBoundingClientRect();
+      const b = got.getBoundingClientRect();
       const fly = document.createElement('img');
       fly.src = 'assets/icons/heart.svg';
       fly.alt = '';
       fly.className = 'fly-heart';
       document.body.appendChild(fly);
-      const x0 = a.left + a.width / 2 - 18;
-      const y0 = a.top + a.height / 2 - 18;
+      flying += 1;
+      // Bắt đầu ở icon tim của nút (mép trái nút), kết thúc giữa vòng số ngày bên máy Linh
       const x1 = b.left + b.width / 2 - 18;
-      const y1 = b.top + b.height * 0.55 - 18;
-      const mx = (x0 + x1) / 2;
-      const my = Math.min(y0, y1) - 120;
-      fly.animate([
-        { transform: `translate(${x0}px, ${y0}px) scale(.6)`, opacity: 0 },
-        { transform: `translate(${(x0 + mx) / 2}px, ${(y0 + my) / 2}px) scale(1.2) rotate(-12deg)`, opacity: 1, offset: 0.3 },
-        { transform: `translate(${mx}px, ${my}px) scale(1.3) rotate(8deg)`, opacity: 1, offset: 0.55 },
-        { transform: `translate(${x1}px, ${y1}px) scale(.9)`, opacity: 1 },
-      ], { duration: 950, easing: 'cubic-bezier(.45,0,.2,1)' }).onfinish = () => { fly.remove(); show(); };
+      const y1 = b.top + b.height / 2 - 18;
+      const x0 = a.left + a.height * 0.55 - 18;
+      // Nút Nhớ đã trôi khỏi màn hình (điện thoại): tim vào từ mép trên, cong nhẹ về đích
+      const off = a.bottom < 0;
+      const y0 = off ? -48 : a.top + a.height / 2 - 18;
+      const mx = off ? x1 - 70 : (x0 + x1) / 2;
+      const my = off ? (y0 + y1) / 2 : Math.min(y0, y1) - Math.min(160, Math.abs(x1 - x0) * 0.25 + 60);
+      // Đường cong bậc hai qua đường nối: tính sẵn 12 điểm để tim đi theo cung tròn trịa
+      const frames = [];
+      for (let k = 0; k <= 12; k++) {
+        const t = k / 12;
+        const x = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * mx + t * t * x1;
+        const y = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * my + t * t * y1;
+        const sc = 0.6 + 0.6 * Math.sin(Math.PI * t) + 0.3 * t;
+        frames.push({ transform: `translate(${x}px, ${y}px) scale(${sc.toFixed(3)}) rotate(${(-12 + 24 * t).toFixed(1)}deg)`, opacity: t === 0 ? 0 : 1 });
+      }
+      fly.animate(frames, { duration: 760, easing: 'cubic-bezier(.45,0,.2,1)' }).onfinish = () => {
+        fly.remove();
+        flying -= 1;
+        arrive();
+      };
     };
     tapBtn.setAttribute('role', 'button');
     tapBtn.tabIndex = 0;
-    tapBtn.setAttribute('aria-label', 'Chạm Nhớ');
+    tapBtn.setAttribute('aria-label', 'Chạm Nhớ Linh');
     tapBtn.addEventListener('click', fire);
     tapBtn.addEventListener('keydown', (e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), fire()));
     $('[data-miss-btn]', miss).addEventListener('click', fire);
-    onceVisible($('.miss-stage', miss), () => setTimeout(fire, 700), 0.6);
+    onceVisible(target, () => setTimeout(() => flying || today || fire(), 600), 0.6);
   }
 
   // ---------- Thư hẹn giờ: cuộn mở phong bì ----------
@@ -365,67 +402,16 @@
     addEventListener('resize', update, { passive: true });
   }
 
-  // ---------- Câu hỏi mỗi ngày ----------
-  const q = $('[data-question]');
-  if (q) {
-    const mine = $('[data-mine] b', q);
-    const theirs = $('[data-theirs]', q);
-    $$('.q-options button', q).forEach((b) => {
-      b.setAttribute('aria-pressed', 'false');
-      b.addEventListener('click', () => {
-        $$('.q-options button', q).forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
-        mine.textContent = b.textContent;
-        theirs.classList.remove('locked');
-      });
-    });
-  }
-
-  // ---------- Quiz: vòng phần trăm ----------
-  const quiz = $('[data-quiz]');
-  if (quiz) {
-    const ring = $('.ring', quiz);
-    const num = $('[data-quiz-v]', quiz);
-    onceVisible(quiz, () => {
-      const target = 80;
-      ring.style.setProperty('--v', target);
-      if (reduce) { num.textContent = target; return; }
-      const t0 = performance.now();
-      const step = (t) => {
-        const k = easeOut(clamp((t - t0) / 1800, 0, 1));
-        num.textContent = Math.round(target * k);
-        if (k < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    }, 0.5);
-  }
-
   // ---------- Album xoè ----------
   const fan = $('.fan');
   if (fan) onceVisible(fan, () => fan.classList.add('in'), 0.3);
 
-  // ---------- Bucket list: đánh dấu lần lượt ----------
-  const bucket = $('[data-bucket]');
-  if (bucket) {
-    const items = $$('.bk-list li', bucket);
-    const doneN = $('[data-bk-done]', bucket);
-    const bar = $('[data-bk-bar]', bucket);
-    const total = items.length;
-    const toDo = items.filter((li) => li.hasAttribute('data-done'));
-    const mark = (n) => { doneN.textContent = n; bar.style.width = `${(n / total) * 100}%`; };
-    onceVisible($('.bucket-card', bucket), () => {
-      toDo.forEach((li, i) => {
-        const run = () => { li.classList.add('is-done'); mark(i + 1); };
-        reduce ? run() : setTimeout(run, 400 + i * 550);
-      });
-    }, 0.5);
-  }
-
-  // ---------- Năm của chúng mình: story tự chạy ----------
+  // ---------- Năm của chúng mình: ảnh các slide thật, tự chuyển, chạm để sang ----------
   const story = $('.story');
   if (story) {
     const slides = $$('.slide', story);
-    const bars = $$('.story-bars i', story);
-    const DUR = 3000;
+    const bar = $('.story-time i', story.parentElement);
+    const DUR = 3400;
     let idx = 0;
     let t0 = performance.now();
     let running = false;
@@ -433,12 +419,15 @@
     const show = (i) => {
       idx = (i + slides.length) % slides.length;
       slides.forEach((s, k) => s.classList.toggle('is-on', k === idx));
-      bars.forEach((b, k) => b.style.setProperty('--fill', k < idx ? 1 : 0));
+      // Nạp trước ảnh slide kế tiếp để lúc chuyển không bị trắng
+      const nxt = slides[(idx + 1) % slides.length];
+      if (nxt.loading === 'lazy') nxt.loading = 'eager';
       t0 = performance.now();
+      bar?.style.setProperty('--fill', 0);
     };
     const loop = (now) => {
       const k = clamp((now - t0) / DUR, 0, 1);
-      bars[idx].style.setProperty('--fill', k);
+      bar?.style.setProperty('--fill', k.toFixed(3));
       if (k >= 1) show(idx + 1);
       if (running) raf = requestAnimationFrame(loop);
     };

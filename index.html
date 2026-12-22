@@ -26,6 +26,8 @@
   <script src="assets/js/config.js"></script>
   <script src="assets/js/site.js" defer></script>
 </head>
+<!-- Cả trang chia đôi: nửa trái là ngày (máy anh, theme sáng), nửa phải là đêm (máy em, theme tối).
+     Hệ màu, chữ, khoảng cách: xem MASTER.md. -->
 <body class="home">
   <a class="skip" href="#noi-dung">Bỏ qua tới nội dung</a>
 
@@ -45,355 +47,358 @@
 
   <main id="noi-dung">
 
-    <!-- 1. Mở đầu: hai màn hình của cùng một câu chuyện, đường nối kéo được -->
-    <section class="hero" aria-labelledby="hero-title">
-      <!-- Nền mở đầu: các mảng màu trôi chậm + chấm mờ -->
-      <div class="hero-bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
-      <div class="hero-copy">
-        <h1 id="hero-title" class="hero-title">
-          <span class="line" style="--i:0">App cho</span>
-          <span class="line" style="--i:1">hai người yêu nhau.</span>
-        </h1>
-        <p class="hero-lead" style="--i:2">Đếm ngày bên nhau, xem nhau đang ở đâu, viết thư hẹn ngày mới mở và giữ chung một album.</p>
-        <div class="hero-actions" style="--i:3">
-          <a class="btn store" data-store="ios" href="#tai-app">App Store <small>sắp ra mắt</small></a>
-          <a class="btn store btn-ghost" data-store="android" href="#tai-app">Google Play <small>sắp ra mắt</small></a>
-        </div>
-        <p class="hero-hint" style="--i:4">Kéo trái tim trên màn hình để xem máy của em.</p>
-      </div>
-
-      <div class="hero-stage" aria-label="Màn hình Chúng mình trên máy của anh và máy của em">
-        <div class="hero-block" aria-hidden="true"></div>
-        <img class="float-gem g1" src="assets/icons/heart.svg" alt="" width="44" height="44">
-        <img class="float-gem g2" src="assets/icons/letter.svg" alt="" width="38" height="38">
-        <img class="float-gem g3" src="assets/icons/location.svg" alt="" width="40" height="40">
-
-        <div class="phone phone-hero" data-seam style="--seam:50%">
-          <div class="screen">
-            <!-- Máy anh (sáng) -->
-            <div class="scr us light" aria-hidden="false">
-              <div class="scr-status"><span data-clock>09:41</span><span class="dots"></span></div>
-              <p class="scr-title">Chúng mình</p>
-              <div class="pair">
-                <span class="ava a">A</span>
-                <img src="assets/icons/heart.svg" alt="" width="22" height="22" class="pair-heart">
-                <span class="ava e">E</span>
-              </div>
-              <p class="scr-kicker">Đã bên nhau</p>
-              <p class="scr-days"><span data-days>1284</span></p>
-              <p class="scr-unit">ngày</p>
-              <p class="scr-tick" data-tick>3 năm 6 tháng · 12 giờ 03 phút</p>
-              <div class="connect"><span>Nhớ</span><span>Nhắn</span></div>
-              <div class="mini-status">
-                <p>Trạng thái hôm nay</p>
-                <span><b>Em</b> 🥰 Nhớ anh quá <i>· 5 phút trước</i></span>
-                <span><b>Anh</b> ☕ Đang đi làm <i>· 08:12</i></span>
-              </div>
-              <div class="mini-card">
-                <img src="assets/icons/question.svg" alt="" width="22" height="22">
-                <span>Câu hỏi hôm nay<br><b>Bạn thích hẹn hò kiểu nào nhất?</b></span>
-              </div>
-            </div>
-            <!-- Máy em (tối) — lộ ra theo đường nối -->
-            <div class="scr us dark seam-layer" aria-hidden="true">
-              <div class="scr-status"><span data-clock>09:41</span><span class="dots"></span></div>
-              <p class="scr-title">Chúng mình</p>
-              <div class="pair">
-                <span class="ava a">A</span>
-                <img src="assets/icons/heart.svg" alt="" width="22" height="22" class="pair-heart">
-                <span class="ava e">E</span>
-              </div>
-              <p class="scr-kicker">Đã bên nhau</p>
-              <p class="scr-days"><span data-days>1284</span></p>
-              <p class="scr-unit">ngày</p>
-              <p class="scr-tick" data-tick>3 năm 6 tháng · 12 giờ 03 phút</p>
-              <div class="connect"><span>Nhớ</span><span>Nhắn</span></div>
-              <div class="mini-status">
-                <p>Trạng thái hôm nay</p>
-                <span><b>Em</b> 🥰 Nhớ anh quá <i>· 5 phút trước</i></span>
-                <span><b>Anh</b> ☕ Đang đi làm <i>· 08:12</i></span>
-              </div>
-              <div class="mini-card">
-                <img src="assets/icons/question.svg" alt="" width="22" height="22">
-                <span>Câu hỏi hôm nay<br><b>Bạn thích hẹn hò kiểu nào nhất?</b></span>
-              </div>
-            </div>
-            <div class="seam-line" aria-hidden="true"></div>
-            <button class="seam-handle" type="button" role="slider" aria-label="Đường nối giữa máy anh và máy em"
-                    aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Mỗi máy một nửa">
-              <img src="assets/icons/heart.svg" alt="" width="26" height="26">
-            </button>
+    <!-- 1. Mở đầu: lớp ngày ở dưới, lớp đêm (JS nhân bản) cắt theo đường nối --seam -->
+    <section class="hero" data-hero aria-labelledby="hero-title">
+      <div class="hero-layer on-day" data-hero-day>
+        <h1 id="hero-title" class="hero-title">App cho <span class="nb">hai người yêu nhau.</span></h1>
+        <div class="hero-grid">
+          <div class="hero-side hero-l">
+            <p class="hero-lead">Đếm ngày bên nhau, xem nhau đang ở đâu, viết thư hẹn ngày mới mở và giữ chung một album.</p>
+            <a class="btn store" data-store="ios" href="#tai-app">App Store <small>sắp ra mắt</small></a>
           </div>
-          <span class="who who-left">Máy anh</span>
-          <span class="who who-right">Máy em</span>
+
+          <div class="phone phone-hero" data-seam-screen>
+            <div class="screen shot st-light">
+              <img src="assets/img/app/home-anh.webp" data-night-src="assets/img/app/home-em.webp"
+                   alt="Màn Chúng mình trong app trên máy Minh: Minh &amp; Linh, bên nhau 1287 ngày, nút Nhớ Linh và Nhắn Linh"
+                   width="720" height="1558" fetchpriority="high">
+              <div class="scr-status" aria-hidden="true"><span>9:41</span><span class="dots"></span></div>
+            </div>
+            <p class="who-row" aria-hidden="true"><span>Máy Minh · sáng</span><span>Máy Linh · tối</span></p>
+          </div>
+
+          <div class="hero-side hero-r">
+            <p class="hero-hint">Kéo trái tim ở giữa để xem cùng màn đó trên máy của Linh.</p>
+            <a class="btn store" data-store="android" href="#tai-app">Google Play <small>sắp ra mắt</small></a>
+          </div>
         </div>
       </div>
+      <div class="hero-seam" aria-hidden="true"></div>
+      <button class="seam-handle" type="button" role="slider" aria-label="Đường nối giữa máy Minh và máy Linh"
+              aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Mỗi máy một nửa" hidden>
+        <img src="assets/icons/heart.svg" alt="" width="26" height="26">
+      </button>
     </section>
 
-    <!-- 2. Đếm ngày: thử ngay -->
-    <section class="count band" id="tinh-nang" aria-labelledby="count-title">
-      <div class="count-copy reveal">
-        <h2 id="count-title">Bên nhau bao lâu rồi?</h2>
-        <p>Nhập ngày hai bạn bắt đầu yêu để xem thử. Trong app, con số này nằm ở màn Chúng mình và chạy tới từng giây.</p>
+    <!-- 2. Đếm ngày: chọn ngày bên ngày, số ngày hiện bên đêm -->
+    <section class="sx count" id="tinh-nang" aria-labelledby="count-title">
+      <h2 id="count-title" class="duo reveal">Bên nhau bao lâu rồi?</h2>
+      <div class="half day reveal">
+        <p class="lead">Nhập ngày hai bạn bắt đầu yêu để xem thử. Trong app, con số này nằm ở màn Chúng mình và chạy tới từng giây.</p>
         <label class="date-field">
           <span>Ngày bắt đầu yêu</span>
           <input type="date" data-start value="2023-06-14">
         </label>
       </div>
-      <div class="count-result reveal" aria-live="polite">
+      <div class="half night reveal" aria-live="polite">
         <p class="big-days"><span data-roll>1284</span><span class="big-unit">ngày</span></p>
         <p class="count-break" data-break>3 năm, 6 tháng, 7 ngày</p>
         <ul class="milestones" data-milestones></ul>
       </div>
     </section>
 
-    <!-- 3. Bản đồ: hai chấm tiến lại gần nhau -->
-    <section class="map-sec panel" aria-labelledby="map-title" data-map>
-      <div class="map-copy reveal">
-        <h2 id="map-title">Xem nhau đang ở đâu</h2>
-        <p>Chỉ khi cả hai cùng bật chia sẻ. Bản đồ hiện khoảng cách, tốc độ và pin máy của nhau.</p>
+    <!-- 3. Bản đồ: A đi từ nửa ngày, E đi từ nửa đêm, gặp nhau trên đường nối -->
+    <section class="sx map-sec" aria-labelledby="map-title" data-map>
+      <h2 id="map-title" class="duo reveal">Xem nhau đang ở đâu</h2>
+      <div class="half day reveal">
+        <p class="lead">Chỉ khi cả hai cùng bật chia sẻ. Bản đồ hiện khoảng cách, tốc độ và pin máy của nhau.</p>
         <ul class="facts">
           <li>Chỉ lưu vị trí mới nhất, quá 12 giờ là tự xoá. Không lưu đường đi.</li>
           <li>Không muốn lộ chỗ chính xác thì để chỉ hiện khu vực khoảng 1 km.</li>
           <li>Ẩn 1 giờ, 8 giờ hoặc tắt hẳn, lúc nào cũng được.</li>
         </ul>
+        <figure class="app-crop">
+          <img src="assets/img/app/loc-anh.webp" alt="Thẻ vị trí trên máy Minh: Linh cách 2,3 km, cập nhật vừa xong" width="700" height="143" loading="lazy">
+          <figcaption>Máy Minh</figcaption>
+        </figure>
       </div>
-      <div class="map-stage reveal">
-        <svg class="map-art" viewBox="0 0 600 520" role="img" aria-label="Bản đồ minh hoạ: hai người tiến lại gần nhau">
+      <div class="half night reveal">
+        <figure class="app-crop">
+          <img src="assets/img/app/loc-em.webp" alt="Thẻ vị trí trên máy Linh: Minh cách 2,3 km, cập nhật vừa xong" width="700" height="143" loading="lazy">
+          <figcaption>Máy Linh</figcaption>
+        </figure>
+      </div>
+      <div class="map-stage night reveal">
+        <svg class="map-art" viewBox="0 0 1200 480" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Bản đồ minh hoạ: Minh đi từ nửa sáng, Linh đi từ nửa tối, gặp nhau ở giữa">
           <defs>
-            <pattern id="blocks" width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+            <pattern id="blk-day" width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+              <rect width="60" height="60" fill="#f3ebe8"/>
+              <rect x="6" y="6" width="22" height="20" rx="3" fill="#ebdfdb"/>
+              <rect x="34" y="6" width="20" height="30" rx="3" fill="#e8dbd6"/>
+              <rect x="6" y="32" width="22" height="22" rx="3" fill="#e8dbd6"/>
+              <rect x="34" y="42" width="20" height="12" rx="3" fill="#ebdfdb"/>
+            </pattern>
+            <pattern id="blk-night" width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
               <rect width="60" height="60" fill="#1d1418"/>
               <rect x="6" y="6" width="22" height="20" rx="3" fill="#251a1f"/>
               <rect x="34" y="6" width="20" height="30" rx="3" fill="#221820"/>
               <rect x="6" y="32" width="22" height="22" rx="3" fill="#221820"/>
               <rect x="34" y="42" width="20" height="12" rx="3" fill="#251a1f"/>
             </pattern>
+            <clipPath id="half-day"><rect width="600" height="480"/></clipPath>
+            <clipPath id="half-night"><rect x="600" width="600" height="480"/></clipPath>
+            <g id="roads">
+              <path d="M-20 360 C 240 300, 420 400, 640 300 S 1000 150, 1220 190" stroke-width="22"/>
+              <path d="M520 -20 C 560 140, 660 180, 640 300 S 700 440, 760 500" stroke-width="14"/>
+              <path d="M-10 110 L 1210 50" stroke-width="10"/>
+              <path d="M180 500 C 360 400, 820 450, 1220 400" stroke-width="8"/>
+            </g>
           </defs>
-          <rect width="600" height="520" fill="url(#blocks)"/>
-          <path d="M-20 380 C 140 330, 220 420, 360 300 S 560 170, 640 200" stroke="#3a2a22" stroke-width="22" fill="none"/>
-          <path d="M120 -20 C 160 140, 260 200, 300 300 S 330 470, 380 560" stroke="#33242a" stroke-width="14" fill="none"/>
-          <path d="M-10 120 L 620 60" stroke="#2c2025" stroke-width="10"/>
-          <path d="M40 540 C 120 430, 260 470, 620 420" stroke="#2c2025" stroke-width="8" fill="none"/>
-          <path d="M470 -10 C 440 160, 520 260, 470 540" stroke="#1f3b49" stroke-width="18" fill="none" opacity=".9"/>
-          <path class="route" d="M150 340 C 200 312, 240 292, 290 264" fill="none" stroke="#AD2D47" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
-          <path class="route" d="M455 140 C 410 180, 360 222, 312 256" fill="none" stroke="#00C9A7" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+          <g clip-path="url(#half-day)">
+            <rect width="1200" height="480" fill="url(#blk-day)"/>
+            <use href="#roads" stroke="#e0cfc9" fill="none"/>
+            <path d="M980 -10 C 940 160, 1020 260, 960 500" stroke="#cfe3ea" stroke-width="18" fill="none"/>
+          </g>
+          <g clip-path="url(#half-night)">
+            <rect width="1200" height="480" fill="url(#blk-night)"/>
+            <use href="#roads" stroke="#33242a" fill="none"/>
+            <path d="M980 -10 C 940 160, 1020 260, 960 500" stroke="#1f3b49" stroke-width="18" fill="none"/>
+          </g>
+          <path d="M600 0 V 480" stroke="#ff5c7f" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+          <path class="route" d="M425 340 C 480 312, 540 290, 592 262" fill="none" stroke="#AD2D47" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+          <path class="route" d="M790 140 C 740 180, 670 222, 608 256" fill="none" stroke="#ff8aa2" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
         </svg>
-        <div class="pin pin-a" data-pin="a"><span class="ava a">A</span></div>
-        <div class="pin pin-e" data-pin="e"><span class="ava e">E</span><i class="online"></i></div>
+        <div class="pin" data-pin="a"><span class="ava a">M</span></div>
+        <div class="pin" data-pin="e"><span class="ava e">L</span></div>
         <img class="meet-heart" src="assets/icons/heart.svg" alt="" width="34" height="34">
-        <div class="map-card">
-          <span class="ava e">E</span>
-          <div>
-            <p class="mc-name">Em Yêu <i class="online-dot"></i> đang mở app</p>
-            <p class="mc-state" data-map-state>Cách nhau 4,2 km</p>
-          </div>
-          <p class="mc-meta"><span data-map-speed>đang đi · 18 km/h</span><span>pin 78%</span></p>
-        </div>
       </div>
     </section>
 
-    <!-- 4. Nhớ em: chạm bên này, tim bay sang máy bên kia -->
-    <section class="miss band" aria-labelledby="miss-title" data-miss>
-      <div class="drift" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="miss-copy reveal">
-        <h2 id="miss-title">Nhớ thì bấm Nhớ</h2>
-        <p>Không biết nhắn gì thì bấm một cái. Máy bên kia nhận ngay một thông báo kèm trái tim.</p>
-        <button class="btn btn-miss" type="button" data-miss-btn>
-          <img src="assets/icons/heart.svg" alt="" width="22" height="22"> Bấm thử
-        </button>
-      </div>
-      <div class="miss-stage reveal">
-        <div class="phone phone-small">
-          <div class="screen"><div class="scr light mini">
-            <p class="scr-title">Chúng mình</p>
-            <p class="scr-days small-days">1284 <small>ngày</small></p>
-            <div class="connect big"><span class="tap" data-miss-tap>Nhớ</span><span>Nhắn</span></div>
-          </div></div>
-          <span class="who">Máy anh</span>
+    <!-- 4. Nhớ: bấm trên máy anh (nửa ngày), tim bay qua đường nối sang máy em (nửa đêm) -->
+    <section class="sx miss" aria-labelledby="miss-title" data-miss>
+      <h2 id="miss-title" class="duo reveal">Nhớ thì bấm Nhớ</h2>
+      <div class="half day pair-rows reveal">
+        <div class="miss-copy">
+          <p class="lead">Không biết nhắn gì thì bấm một cái. Máy bên kia nhận ngay một thông báo kèm trái tim.</p>
+          <button class="btn btn-miss" type="button" data-miss-btn>
+            <img src="assets/icons/heart.svg" alt="" width="22" height="22"> Bấm thử
+          </button>
         </div>
-        <div class="phone phone-small" data-miss-target>
-          <div class="screen"><div class="scr dark mini">
-            <div class="push" data-push role="status" aria-live="polite">
-              <img src="assets/img/icon-64.png" alt="" width="22" height="22">
-              <div><b data-push-title>💗 Anh đang nhớ bạn</b><span data-push-body>Chạm vào để gửi lại Anh một cái ôm nhé!</span></div>
+        <figure class="shot-fig">
+          <div class="phone phone-small on-day">
+            <div class="screen shot st-light">
+              <img src="assets/img/app/home-anh.webp" alt="Máy Minh: màn Chúng mình với nút Nhớ Linh" width="720" height="1558" loading="lazy">
+              <div class="scr-status" aria-hidden="true"><span>9:41</span><span class="dots"></span></div>
+              <span class="tap-spot" data-miss-tap></span>
             </div>
-            <p class="scr-title">Chúng mình</p>
-            <p class="scr-days small-days">1284 <small>ngày</small></p>
-            <div class="burst" data-burst></div>
-          </div></div>
-          <span class="who">Máy em</span>
-        </div>
+          </div>
+          <figcaption>Máy Minh</figcaption>
+        </figure>
+      </div>
+      <div class="half night pair-rows reveal">
+        <p class="miss-count" aria-live="polite">Hôm nay Minh đã nhớ Linh <b><span data-miss-n>0</span> lần</b></p>
+        <figure class="shot-fig">
+          <div class="phone phone-small on-night" data-miss-target>
+            <div class="screen shot st-light">
+              <img src="assets/img/app/home-em.webp" alt="Máy Linh: màn Chúng mình, nhận thông báo Minh đang nhớ bạn" width="720" height="1558" loading="lazy">
+              <div class="scr-status" aria-hidden="true"><span>9:41</span><span class="dots"></span></div>
+              <div class="push" data-push role="status" aria-live="polite">
+                <img src="assets/img/icon-64.png" alt="" width="22" height="22">
+                <div><b>💗 Minh đang nhớ bạn</b><span data-push-body>Chạm vào để gửi lại Minh một cái ôm nhé!</span></div>
+              </div>
+              <div class="got" data-got aria-hidden="true"><img src="assets/icons/heart.svg" alt="" width="40" height="40"><div class="burst" data-burst></div></div>
+            </div>
+          </div>
+          <figcaption>Máy Linh</figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- 5. Thư hẹn giờ: cuộn để mở phong bì -->
+    <!-- 5. Thư hẹn giờ: cuộn để mở phong bì (section duy nhất được ghim) -->
     <section class="letter-sec" aria-labelledby="letter-title" data-letter>
       <div class="letter-sticky">
-        <div class="letter-copy">
-          <h2 id="letter-title">Viết thư hôm nay, hẹn ngày mới mở</h2>
-          <p>Viết xong thì chọn tem, chọn ngày mở rồi dán lại. Chưa tới ngày thì người nhận chưa đọc được. Tới ngày, app báo cho họ.</p>
-          <p class="countdown" data-countdown aria-live="off"></p>
-        </div>
-        <div class="envelope" aria-hidden="true">
-          <div class="env-back"></div>
-          <div class="paper">
-            <p class="paper-to">Gửi em của một năm sau,</p>
-            <p>Hôm nay mình giận nhau vì chuyện tối nay ăn gì. Chắc một năm nữa đọc lại em sẽ cười. Mà anh vẫn thương em nhất.</p>
-            <p class="paper-sign">— Anh</p>
+        <div class="sx letter-grid">
+          <h2 id="letter-title" class="duo">Viết thư hôm nay, hẹn ngày mới mở</h2>
+          <div class="half day">
+            <p class="lead">Viết xong thì chọn tem, chọn ngày mở rồi dán lại. Chưa tới ngày thì người nhận chưa đọc được. Tới ngày, app báo cho họ.</p>
+            <p class="countdown" data-countdown aria-live="off"></p>
           </div>
-          <div class="env-front"></div>
-          <div class="env-flap"></div>
-          <img class="seal" src="assets/icons/heart.svg" alt="" width="46" height="46">
+          <div class="half night letter-stage">
+            <div class="envelope" aria-hidden="true">
+              <div class="env-back"></div>
+              <div class="paper">
+                <p class="paper-to">Gửi em của một năm sau,</p>
+                <p>Hôm nay mình giận nhau vì chuyện tối nay ăn gì. Chắc một năm nữa đọc lại em sẽ cười. Mà anh vẫn thương em nhất.</p>
+                <p class="paper-sign">Anh</p>
+              </div>
+              <div class="env-front"></div>
+              <div class="env-flap"></div>
+              <img class="seal" src="assets/icons/heart.svg" alt="" width="46" height="46">
+            </div>
+            <p class="sample-note">Thư mẫu</p>
+          </div>
         </div>
-        <p class="sample-note">Thư mẫu</p>
       </div>
     </section>
 
-    <!-- 6. Câu hỏi mỗi ngày + Quiz -->
-    <section class="qa band" aria-labelledby="qa-title">
-      <h2 id="qa-title" class="reveal">Mỗi ngày một câu hỏi</h2>
-      <p class="qa-lead reveal">Trả lời xong mới xem được câu trả lời của người kia. Thử chọn một đáp án bên dưới.</p>
-      <div class="qa-grid">
-        <article class="q-card reveal" data-question>
-          <p class="q-day">Câu hỏi hôm nay · chuỗi <b>27</b> ngày</p>
-          <p class="q-text">Bạn thích hẹn hò kiểu nào nhất?</p>
-          <div class="q-options" role="group" aria-label="Chọn câu trả lời của bạn">
-            <button type="button">Đi ăn quán quen</button>
-            <button type="button">Dạo phố buổi tối</button>
-            <button type="button">Ở nhà xem phim</button>
+    <!-- 6. Câu hỏi mỗi ngày: bạn trả lời bên ngày, câu của người ấy mở khoá bên đêm -->
+    <section class="sx qa" aria-labelledby="qa-title">
+      <h2 id="qa-title" class="duo reveal">Mỗi ngày một câu hỏi</h2>
+      <div class="half day reveal">
+        <p class="lead">Trả lời xong mới xem được câu trả lời của người kia. Ngày nào cả hai cùng trả lời thì chuỗi ngày tăng thêm một.</p>
+        <figure class="shot-fig">
+          <div class="phone phone-small on-day">
+            <div class="screen shot">
+              <img src="assets/img/app/question-khoa.webp" alt="Màn Câu hỏi mỗi ngày khi chưa trả lời: câu của người ấy đang bị khoá" width="720" height="1558" loading="lazy">
+              <div class="scr-status" aria-hidden="true"><span>9:41</span><span class="dots"></span></div>
+            </div>
           </div>
-          <div class="q-answers">
-            <p class="ans mine" data-mine>Bạn: <b>…</b></p>
-            <p class="ans theirs locked" data-theirs>Người ấy: <b>Dạo phố buổi tối</b></p>
+          <figcaption>Chưa trả lời: câu của người ấy bị khoá</figcaption>
+        </figure>
+      </div>
+      <div class="half night reveal">
+        <figure class="shot-fig">
+          <div class="phone phone-small on-night">
+            <div class="screen shot st-light">
+              <img src="assets/img/app/question-mo.webp" alt="Màn Câu hỏi mỗi ngày sau khi trả lời: hiện câu trả lời của cả hai" width="720" height="1558" loading="lazy">
+              <div class="scr-status" aria-hidden="true"><span>9:41</span><span class="dots"></span></div>
+            </div>
           </div>
-        </article>
-        <article class="quiz-card reveal" data-quiz>
-          <p class="quiz-title">Hiểu nhau bao nhiêu %</p>
-          <div class="ring" style="--v:0">
-            <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="ring-v" cx="60" cy="60" r="52"/></svg>
-            <p><span data-quiz-v>0</span>%</p>
+          <figcaption>Trả lời xong: thấy câu của cả hai</figcaption>
+        </figure>
+      </div>
+      <div class="half day reveal quiz-copy">
+        <h3>Hiểu nhau bao nhiêu %</h3>
+        <p>5 câu. Mỗi câu chọn đáp án của mình rồi đoán xem người kia chọn gì. Cả hai làm xong thì xem lại từng câu.</p>
+      </div>
+      <div class="half night reveal">
+        <figure class="shot-fig">
+          <div class="phone phone-small on-night">
+            <div class="screen shot st-light">
+              <img src="assets/img/app/quiz.webp" alt="Kết quả quiz: hiểu nhau 90%, bạn đoán đúng 4 trên 5, Linh đoán đúng 5 trên 5" width="720" height="1558" loading="lazy">
+              <div class="scr-status" aria-hidden="true"><span>9:41</span><span class="dots"></span></div>
+            </div>
           </div>
-          <p class="quiz-note">5 câu. Mỗi câu chọn đáp án của mình rồi đoán xem người kia chọn gì. Kết quả mẫu.</p>
-        </article>
+          <figcaption>Kết quả mẫu</figcaption>
+        </figure>
       </div>
     </section>
 
     <!-- 7. Album chung -->
-    <section class="album panel" aria-labelledby="album-title" data-album>
-      <div class="album-copy reveal">
-        <h2 id="album-title">Album chung</h2>
-        <p>Cả hai cùng thêm ảnh và video, thả tim, thả cảm xúc. Thích ảnh nào thì tải về máy.</p>
+    <section class="sx album" aria-labelledby="album-title">
+      <h2 id="album-title" class="duo reveal">Album chung</h2>
+      <div class="half day reveal">
+        <p class="lead">Cả hai cùng thêm ảnh và video, thả tim, thả cảm xúc. Thích ảnh nào thì tải về máy.</p>
       </div>
-      <div class="fan" aria-label="Ảnh trong album chung">
-        <figure style="--r:-14deg;--x:-62%"><img src="assets/img/album-1.webp" alt="Chùm bóng bay hồng và vàng" loading="lazy" width="600" height="800"></figure>
-        <figure style="--r:-5deg;--x:-22%"><img src="assets/img/album-2.webp" alt="Hai người đạp xe nắm tay lúc hoàng hôn" loading="lazy" width="600" height="800"></figure>
-        <figure style="--r:5deg;--x:22%"><img src="assets/img/album-3.webp" alt="Hai người ngồi bên nến ngắm thành phố" loading="lazy" width="600" height="800"></figure>
-        <figure style="--r:14deg;--x:62%"><img src="assets/img/album-4.webp" alt="Hai người ôm nhau lúc hoàng hôn" loading="lazy" width="600" height="800"></figure>
-        <span class="react" style="--d:0s">💗</span><span class="react" style="--d:.6s">😍</span><span class="react" style="--d:1.2s">🥹</span>
+      <div class="half night">
+        <div class="fan" aria-label="Ảnh trong album chung">
+          <figure style="--r:-12deg;--x:-58%"><img src="assets/img/album-1.webp" alt="Chùm bóng bay hồng và vàng" loading="lazy" width="600" height="800"></figure>
+          <figure style="--r:-4deg;--x:-20%"><img src="assets/img/album-2.webp" alt="Hai người đạp xe nắm tay lúc hoàng hôn" loading="lazy" width="600" height="800"></figure>
+          <figure style="--r:4deg;--x:20%"><img src="assets/img/album-3.webp" alt="Hai người ngồi bên nến ngắm thành phố" loading="lazy" width="600" height="800"></figure>
+          <figure style="--r:12deg;--x:58%"><img src="assets/img/album-4.webp" alt="Hai người ôm nhau lúc hoàng hôn" loading="lazy" width="600" height="800"><span class="react" aria-hidden="true">💗 😍 🥹</span></figure>
+        </div>
       </div>
     </section>
 
     <!-- 8. Bucket list -->
-    <section class="bucket band" aria-labelledby="bucket-title" data-bucket>
-      <div class="bucket-copy reveal">
-        <h2 id="bucket-title">Những việc muốn làm cùng nhau</h2>
-        <p>Ghi lại, gắn địa điểm trên bản đồ, làm xong thì đánh dấu. Bạn thêm gì, người kia thấy ngay.</p>
+    <section class="sx bucket" aria-labelledby="bucket-title" data-bucket>
+      <h2 id="bucket-title" class="duo reveal">Những việc muốn làm cùng nhau</h2>
+      <div class="half day reveal">
+        <p class="lead">Ghi lại, gắn địa điểm trên bản đồ, làm xong thì đánh dấu. Bạn thêm gì, người kia thấy ngay.</p>
       </div>
-      <div class="bucket-card reveal">
-        <p class="bk-head">Đã cùng làm <b data-bk-done>0</b>/6</p>
-        <div class="bk-bar"><i data-bk-bar></i></div>
-        <ul class="bk-list">
-          <li data-done><span class="tick"></span>Ngắm bình minh ở biển</li>
-          <li data-done><span class="tick"></span>Học nấu một món của nhà người ấy</li>
-          <li data-done><span class="tick"></span>Đi xem một buổi hoà nhạc</li>
-          <li><span class="tick"></span>Chụp ảnh ở Đà Lạt <em>📍 Đà Lạt</em></li>
-          <li><span class="tick"></span>Nuôi chung một chậu cây</li>
-          <li><span class="tick"></span>Đi tàu đêm ra Bắc</li>
-        </ul>
+      <div class="half night reveal">
+        <figure class="shot-fig">
+          <div class="phone phone-small on-night">
+            <div class="screen shot st-light">
+              <img src="assets/img/app/bucket.webp" alt="Màn Điều muốn làm cùng nhau: 1 trên 4 điều đã cùng làm, còn 3 điều đang chờ" width="720" height="1558" loading="lazy">
+              <div class="scr-status" aria-hidden="true"><span>9:41</span><span class="dots"></span></div>
+            </div>
+          </div>
+        </figure>
       </div>
     </section>
 
-    <!-- 9. Năm của chúng mình -->
-    <section class="wrapped panel" aria-labelledby="wrapped-title" data-wrapped>
-      <div class="wrapped-copy reveal">
-        <h2 id="wrapped-title">Cuối năm nhìn lại</h2>
-        <p>Ảnh theo từng tháng, những lần đầu tiên, số lần nhớ nhau. Xem như story, slide cuối là thẻ để đăng lên.</p>
+    <!-- 9. Cuối năm nhìn lại: story tự chạy -->
+    <section class="sx wrapped" aria-labelledby="wrapped-title" data-wrapped>
+      <h2 id="wrapped-title" class="duo reveal">Cuối năm nhìn lại</h2>
+      <div class="half day reveal">
+        <p class="lead">Ảnh theo từng tháng, những lần đầu tiên, số lần nhớ nhau. Xem như story, slide cuối là thẻ để đăng lên.</p>
+        <p class="hint">Chạm vào story để sang slide tiếp.</p>
       </div>
-      <div class="story reveal" tabindex="0" aria-label="Năm của chúng mình, số liệu mẫu. Chạm để sang slide tiếp.">
-        <div class="story-bars"><i></i><i></i><i></i><i></i></div>
-        <div class="slide is-on" style="--bg:#AD2D47">
-          <p class="s-small">Năm của chúng mình</p><p class="s-big">2026</p><p class="s-small">Số liệu mẫu</p>
-        </div>
-        <div class="slide" style="--bg:#7A2440">
-          <p class="s-small">Hai bạn đã thêm</p><p class="s-big">412</p><p class="s-small">ảnh vào album</p>
-        </div>
-        <div class="slide" style="--bg:#1F6F63">
-          <p class="s-small">Tháng nhiều ảnh nhất</p><p class="s-big">Tháng 8</p><p class="s-small">chuyến biển đầu tiên</p>
-        </div>
-        <div class="slide" style="--bg:#2B1B22">
-          <p class="s-small">Hai bạn đã chạm Nhớ</p><p class="s-big">1.032</p><p class="s-small">lần trong năm</p>
-        </div>
+      <div class="half night reveal">
+        <figure class="shot-fig">
+          <div class="phone phone-small on-night story" tabindex="0" role="button" aria-label="Năm của chúng mình, số liệu mẫu. Chạm để sang slide tiếp.">
+            <div class="screen shot st-light">
+              <img class="slide is-on" src="assets/img/app/wrapped-1.webp" alt="Mở đầu: năm 2026 của Minh và Linh, 365 ngày bên nhau" width="720" height="1558">
+              <img class="slide" src="assets/img/app/wrapped-2.webp" alt="Khoảnh khắc: 1.258 ảnh và video, tháng 8 nhiều nhất" width="720" height="1558" loading="lazy">
+              <img class="slide" src="assets/img/app/wrapped-3.webp" alt="Nhớ nhau: 605 lần bấm Nhớ cho nhau" width="720" height="1558" loading="lazy">
+              <img class="slide" src="assets/img/app/wrapped-4.webp" alt="Cùng nhau: 298 câu hỏi cùng trả lời, 47 ngày liên tiếp" width="720" height="1558" loading="lazy">
+              <img class="slide" src="assets/img/app/wrapped-5.webp" alt="Thẻ tổng kết năm để chia sẻ lên story" width="720" height="1558" loading="lazy">
+              <div class="scr-status" aria-hidden="true"><span>9:41</span><span class="dots"></span></div>
+            </div>
+          </div>
+          <div class="story-time" aria-hidden="true"><i></i></div>
+          <figcaption>Số liệu mẫu</figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- 10. Còn nữa -->
-    <section class="more band" aria-labelledby="more-title">
-      <h2 id="more-title" class="reveal">Còn mấy thứ nữa</h2>
-      <ul class="more-list">
-        <li class="reveal"><img src="assets/icons/calendar.svg" alt="" width="34" height="34"><b>Lịch chung</b><span>Kỷ niệm, sinh nhật, lịch hẹn. Gần tới ngày app nhắc.</span></li>
-        <li class="reveal"><img src="assets/icons/note.svg" alt="" width="34" height="34"><b>Ghi chú</b><span>Ghi lại mấy điều nhỏ về nhau.</span></li>
-        <li class="reveal"><img src="assets/icons/camera.svg" alt="" width="34" height="34"><b>Chụp nhanh</b><span>Chụp ngay trong app, để nháp, lúc nào rảnh thì thêm vào album.</span></li>
-        <li class="reveal"><img src="assets/icons/journey.svg" alt="" width="34" height="34"><b>Hành trình</b><span>Một thẻ tóm tắt chặng đường của hai bạn, đăng story được.</span></li>
-        <li class="reveal"><img src="assets/icons/couple.svg" alt="" width="34" height="34"><b>Widget</b><span>Số ngày yêu, ảnh và lời nhắn của nhau ngay ngoài màn hình chính.</span></li>
-        <li class="reveal"><img src="assets/icons/star.svg" alt="" width="34" height="34"><b>Giao diện tối</b><span>Đỡ chói mắt mấy lúc nhắn khuya.</span></li>
+    <!-- 10. Còn nữa: tên bên ngày, mô tả bên đêm -->
+    <section class="sx more" aria-labelledby="more-title">
+      <h2 id="more-title" class="duo reveal">Còn mấy thứ nữa</h2>
+      <ul class="ledger">
+        <li class="reveal"><b><img src="assets/icons/calendar.svg" alt="" width="30" height="30">Lịch chung</b><span>Kỷ niệm, sinh nhật, lịch hẹn. Gần tới ngày app nhắc.</span></li>
+        <li class="reveal"><b><img src="assets/icons/note.svg" alt="" width="30" height="30">Ghi chú</b><span>Ghi lại mấy điều nhỏ về nhau.</span></li>
+        <li class="reveal"><b><img src="assets/icons/camera.svg" alt="" width="30" height="30">Chụp nhanh</b><span>Chụp ngay trong app, để nháp, lúc nào rảnh thì thêm vào album.</span></li>
+        <li class="reveal"><b><img src="assets/icons/journey.svg" alt="" width="30" height="30">Hành trình</b><span>Một thẻ tóm tắt chặng đường của hai bạn, đăng story được.</span></li>
+        <li class="reveal"><b><img src="assets/icons/couple.svg" alt="" width="30" height="30">Widget</b><span>Số ngày yêu, ảnh và lời nhắn của nhau ngay ngoài màn hình chính.</span></li>
+        <li class="reveal"><b><img src="assets/icons/star.svg" alt="" width="30" height="30">Giao diện tối</b><span>Đỡ chói mắt mấy lúc nhắn khuya.</span></li>
       </ul>
     </section>
 
     <!-- 11. Riêng tư -->
-    <section class="privacy panel" id="rieng-tu" aria-labelledby="privacy-title">
-      <img class="privacy-gem reveal" src="assets/icons/lock.svg" alt="" width="64" height="64">
-      <h2 id="privacy-title" class="reveal">Riêng hai bạn</h2>
-      <div class="privacy-cols">
-        <p class="reveal">Album, thư, câu trả lời và vị trí chỉ hai người trong cặp đôi xem được. App không có quảng cáo và không bán dữ liệu.</p>
-        <p class="reveal">Không dùng nữa thì xoá tài khoản ngay trong app: Hồ sơ → Quyền riêng tư &amp; bảo mật → Xoá tài khoản. <a href="xoa-tai-khoan.html">Xem những gì bị xoá</a>.</p>
+    <section class="sx privacy" id="rieng-tu" aria-labelledby="privacy-title">
+      <img class="seam-icon reveal" src="assets/icons/lock.svg" alt="" width="64" height="64">
+      <h2 id="privacy-title" class="duo reveal">Riêng hai bạn</h2>
+      <div class="half day reveal">
+        <p class="lead">Album, thư, câu trả lời và vị trí chỉ hai người trong cặp đôi xem được. App không có quảng cáo và không bán dữ liệu.</p>
+      </div>
+      <div class="half night reveal">
+        <p class="lead">Không dùng nữa thì xoá tài khoản ngay trong app: Hồ sơ → Quyền riêng tư &amp; bảo mật → Xoá tài khoản. <a href="xoa-tai-khoan.html">Xem những gì bị xoá</a>.</p>
       </div>
     </section>
 
-    <!-- 12. Hỏi đáp -->
-    <section class="faq" id="hoi-dap" aria-labelledby="faq-title">
-      <h2 id="faq-title" class="reveal">Hỏi đáp</h2>
-      <div class="faq-list">
-        <details class="reveal"><summary>Có cần cả hai cùng cài không?</summary><p>Có. Mỗi người tạo một tài khoản, rồi kết đôi bằng mã mời hoặc mã QR. Từ đó, thứ gì hai bạn thêm vào thì cả hai cùng thấy.</p></details>
-        <details class="reveal"><summary>Đăng nhập bằng gì?</summary><p>Email (có mã xác nhận gửi về hộp thư), tài khoản Google, hoặc Apple trên iPhone.</p></details>
-        <details class="reveal"><summary>Người yêu có xem được vị trí của mình mọi lúc không?</summary><p>Không, chỉ khi bạn bật chia sẻ. Đầu màn bản đồ luôn ghi bạn đang chia sẻ hay không. Bạn có thể chỉ hiện khu vực, tạm ẩn hoặc tắt. Vị trí cũ quá 12 giờ tự xoá.</p></details>
-        <details class="reveal"><summary>Chia tay thì dữ liệu ra sao?</summary><p>Huỷ kết đôi là dừng chia sẻ vị trí và xoá vị trí của cả hai. Muốn xoá tài khoản thì xem <a href="xoa-tai-khoan.html">trang Xoá tài khoản</a>.</p></details>
-        <details class="reveal"><summary>App có tốn tiền không?</summary><p>Hiện tại miễn phí.</p></details>
-        <details class="reveal"><summary>Cần hỏi thêm thì liên hệ ở đâu?</summary><p>Gửi góp ý ngay trong app (kèm ảnh chụp màn hình được), hoặc xem trang <a href="ho-tro.html">Hỗ trợ</a>.</p></details>
-      </div>
+    <!-- 12. Hỏi đáp: câu hỏi bên ngày, câu trả lời bên đêm -->
+    <section class="sx faq" id="hoi-dap" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="duo reveal">Hỏi đáp</h2>
+      <dl class="ledger qa-ledger">
+        <div class="reveal"><dt>Có cần cả hai cùng cài không?</dt><dd>Có. Mỗi người tạo một tài khoản, rồi kết đôi bằng mã mời hoặc mã QR. Từ đó, thứ gì hai bạn thêm vào thì cả hai cùng thấy.</dd></div>
+        <div class="reveal"><dt>Đăng nhập bằng gì?</dt><dd>Email (có mã xác nhận gửi về hộp thư), tài khoản Google, hoặc Apple trên iPhone.</dd></div>
+        <div class="reveal"><dt>Người yêu có xem được vị trí của mình mọi lúc không?</dt><dd>Không, chỉ khi bạn bật chia sẻ. Đầu màn bản đồ luôn ghi bạn đang chia sẻ hay không. Bạn có thể chỉ hiện khu vực, tạm ẩn hoặc tắt. Vị trí cũ quá 12 giờ tự xoá.</dd></div>
+        <div class="reveal"><dt>Chia tay thì dữ liệu ra sao?</dt><dd>Huỷ kết đôi là dừng chia sẻ vị trí và xoá vị trí của cả hai. Muốn xoá tài khoản thì xem <a href="xoa-tai-khoan.html">trang Xoá tài khoản</a>.</dd></div>
+        <div class="reveal"><dt>App có tốn tiền không?</dt><dd>Hiện tại miễn phí.</dd></div>
+        <div class="reveal"><dt>Cần hỏi thêm thì liên hệ ở đâu?</dt><dd>Gửi góp ý ngay trong app (kèm ảnh chụp màn hình được), hoặc xem trang <a href="ho-tro.html">Hỗ trợ</a>.</dd></div>
+      </dl>
     </section>
 
-    <!-- 13. Tải app -->
-    <section class="cta panel" id="tai-app" aria-labelledby="cta-title">
-      <div class="cta-bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i></div>
-      <img class="cta-icon reveal" src="assets/img/icon-256.webp" alt="Biểu tượng Love Story" width="128" height="128">
-      <h2 id="cta-title" class="reveal">Tải về, rồi rủ người yêu cùng cài</h2>
-      <p class="reveal" data-store-note>Love Story sắp có trên App Store và Google Play.</p>
-      <div class="cta-actions reveal">
+    <!-- 13. Tải app: App Store bên ngày, Google Play bên đêm -->
+    <section class="sx cta" id="tai-app" aria-labelledby="cta-title">
+      <img class="seam-icon cta-icon reveal" src="assets/img/icon-256.webp" alt="Biểu tượng Love Story" width="112" height="112">
+      <h2 id="cta-title" class="duo reveal">Tải về, rồi rủ người yêu cùng cài</h2>
+      <div class="half day reveal">
         <a class="btn store" data-store="ios" href="#tai-app">App Store <small>sắp ra mắt</small></a>
-        <a class="btn store btn-light" data-store="android" href="#tai-app">Google Play <small>sắp ra mắt</small></a>
+        <p data-store-note>Love Story sắp có trên App Store và Google Play.</p>
+      </div>
+      <div class="half night reveal">
+        <a class="btn store" data-store="android" href="#tai-app">Google Play <small>sắp ra mắt</small></a>
+        <p>Cần hỏi gì thì gửi về <a data-email href="mailto:quyetfbi189@gmail.com">quyetfbi189@gmail.com</a></p>
       </div>
     </section>
   </main>
 
   <footer class="foot">
-    <div class="foot-brand"><img src="assets/img/icon-64.png" alt="" width="28" height="28"> Love Story</div>
-    <nav aria-label="Pháp lý và hỗ trợ">
-      <a href="chinh-sach-quyen-rieng-tu.html">Chính sách quyền riêng tư</a>
-      <a href="dieu-khoan.html">Điều khoản sử dụng</a>
-      <a href="ho-tro.html">Hỗ trợ</a>
-      <a href="xoa-tai-khoan.html">Xoá tài khoản</a>
-    </nav>
-    <p class="foot-note">© <span data-year>2026</span> Love Story · Liên hệ: <a data-email href="mailto:quyetfbi189@gmail.com">quyetfbi189@gmail.com</a></p>
+    <div class="foot-day">
+      <div class="foot-brand"><img src="assets/img/icon-64.png" alt="" width="28" height="28"> Love Story</div>
+      <nav aria-label="Pháp lý và hỗ trợ">
+        <a href="chinh-sach-quyen-rieng-tu.html">Chính sách quyền riêng tư</a>
+        <a href="dieu-khoan.html">Điều khoản sử dụng</a>
+        <a href="ho-tro.html">Hỗ trợ</a>
+        <a href="xoa-tai-khoan.html">Xoá tài khoản</a>
+      </nav>
+    </div>
+    <div class="foot-night">
+      <p class="foot-note">© <span data-year>2026</span> Love Story · Liên hệ: <a data-email href="mailto:quyetfbi189@gmail.com">quyetfbi189@gmail.com</a></p>
+    </div>
   </footer>
 </body>
 </html>
