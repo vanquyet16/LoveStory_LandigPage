@@ -454,8 +454,12 @@ h2 { font-size: clamp(36px, 5.6vw, 76px); }
 .cta .half { display: grid; gap: 20px; }
 .cta .half > * + * { margin-top: 0; }
 .cta .half p { color: var(--fg-2); max-width: 34ch; }
+.cta-qr { margin: 4px 0 0; display: grid; gap: 10px; justify-items: start; }
+.cta-qr img { width: 148px; height: 148px; border-radius: var(--r-md); background: #fff; box-shadow: var(--shadow-day); display: block; }
+.cta-qr figcaption { font-size: 13px; color: var(--muted); }
 @media (min-width: 900px) {
   .cta .half.day { justify-items: end; text-align: right; }
+  .cta .half.day .cta-qr { justify-items: end; }
   .cta .half.night { justify-items: start; }
 }
 @media (max-width: 899px) { .cta .half.day { padding-top: 8px; } }
