@@ -28,9 +28,15 @@
       a.querySelector('small')?.remove();
     }
   });
-  if (SITE.appStoreUrl || SITE.playStoreUrl) {
-    const note = $('[data-store-note]');
-    if (note) note.textContent = 'Tải miễn phí cho iPhone và Android.';
+  const note = $('[data-store-note]');
+  if (note) {
+    if (SITE.appStoreUrl && SITE.playStoreUrl) {
+      note.textContent = 'Tải miễn phí cho iPhone và Android.';
+    } else if (SITE.appStoreUrl) {
+      note.textContent = 'Tải miễn phí cho iPhone. Bản Android sắp ra mắt.';
+    } else if (SITE.playStoreUrl) {
+      note.textContent = 'Tải miễn phí cho Android. Bản iPhone sắp ra mắt.';
+    }
   }
 
   // ---------- Thanh trên đổi nền khi cuộn ----------

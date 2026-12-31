@@ -6,7 +6,7 @@ document.documentElement.classList.add('js');
 window.SITE = {
   appName: 'Love Story',
   contactEmail: 'quyetfbi189@gmail.com',
-  appStoreUrl: '',
+  appStoreUrl: 'https://apps.apple.com/app/id6850049783',
   playStoreUrl: '',
   // Ngày cập nhật chính sách (hiện ở đầu các trang pháp lý)
   policyUpdated: '21/12/2026',
